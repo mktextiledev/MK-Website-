@@ -1,0 +1,638 @@
+// Temporary structured development fallback dataset used ONLY when the backend API server
+// is unreachable during standalone frontend UI preview. Never hardcoded in React components,
+// and never overrides live backend responses when the backend server is running.
+
+export const FALLBACK_CATEGORIES = [
+  {
+    _id: 'cat-polo-t-shirts',
+    name: 'Polo T-Shirts',
+    slug: 'polo-t-shirts',
+    description:
+      'Premium combed cotton and poly-cotton honeycomb pique polo t-shirts tailored for corporate wear, institutional uniforms and custom logo embroidery.',
+    image: { url: '/images/cat-polo.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-round-neck-t-shirts',
+    name: 'Round Neck T-Shirts',
+    slug: 'round-neck-t-shirts',
+    description:
+      'Bio-washed super-combed cotton crew-neck t-shirts manufactured for promotional campaigns, college events, retail merchandise and daily teamwear.',
+    image: { url: '/images/cat-round-neck.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-cricket-jerseys',
+    name: 'Cricket Jerseys',
+    slug: 'cricket-jerseys',
+    description:
+      'Breathable moisture-wicking micro-mesh cricket jerseys and match kits featuring vibrant sublimation graphics, team crests and player personalisation.',
+    image: { url: '/images/cat-cricket-jersey.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-school-uniforms',
+    name: 'School Uniforms',
+    slug: 'school-uniforms',
+    description:
+      'Durable everyday school uniform shirts, pinafores, house sports tees and institutional attire engineered for comfort, neatness and colour fastness.',
+    image: { url: '/images/cat-school-uniform.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-tracksuits',
+    name: 'Tracksuits',
+    slug: 'tracksuits',
+    description:
+      'Coordinated full-zip athletic track jackets and tapered track lowers crafted for sports academies, school winter uniforms and institutional teams.',
+    image: { url: '/images/cat-track-suit.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-sportswear',
+    name: 'Sportswear',
+    slug: 'sportswear',
+    description:
+      'High-performance athletic training t-shirts, sports shorts and breathable team activewear built for clubs, tournaments and fitness institutions.',
+    image: { url: '/images/cat-sportswear.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-corporate-uniforms',
+    name: 'Corporate Uniforms',
+    slug: 'corporate-uniforms',
+    description:
+      'Smart factory-direct staff polo uniforms, office workwear tees and coordinated company apparel customised with embroidered corporate branding.',
+    image: { url: '/images/cat-corporate-uniforms.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-customised-t-shirts',
+    name: 'Customised T-Shirts',
+    slug: 'customised-t-shirts',
+    description:
+      'Bespoke bulk t-shirts tailored in your brand colours with multi-head computerised logo embroidery, HD screen printing and custom neck labels.',
+    image: { url: '/images/cat-customised-tshirts.jpg', publicId: '' },
+    isActive: true,
+  },
+];
+
+const categoryBySlug = Object.fromEntries(FALLBACK_CATEGORIES.map((c) => [c.slug, c]));
+
+function makeProduct(id, categorySlug, name, slug, shortDescription, description, images, sizes, colours, specifications, customisationDetails) {
+  const cat = categoryBySlug[categorySlug];
+  return {
+    _id: id,
+    name,
+    slug,
+    category: { _id: cat._id, name: cat.name, slug: cat.slug, isActive: true },
+    shortDescription,
+    description,
+    images: images.map((url) => ({ url, publicId: '' })),
+    sizes,
+    colours,
+    specifications,
+    customisationDetails,
+    isActive: true,
+  };
+}
+
+export const FALLBACK_PRODUCTS = [
+  // Polo T-Shirts (4)
+  makeProduct(
+    'p-1',
+    'polo-t-shirts',
+    'Classic Cotton Polo T-Shirt',
+    'classic-cotton-polo-t-shirt',
+    '220 GSM breathable combed cotton honeycomb pique polo t-shirt with flat-knit collar and double-stitched hem.',
+    'Manufactured at MK Textiles Nagpur using compact-spun combed cotton honeycomb pique knit. Retains collar structure and deep dye shade across frequent washes.',
+    ['/images/cat-polo.jpg', '/images/cat-view-all.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'White', 'Magenta / Maroon', 'Orange', 'Black'],
+    [
+      { label: 'Fabric', value: '100% Combed Cotton Honeycomb Pique' },
+      { label: 'GSM', value: '220 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Left-chest computerised embroidery, sleeve logo placement and contrast collar tipping.'
+  ),
+  makeProduct(
+    'p-2',
+    'polo-t-shirts',
+    'Premium Corporate Polo',
+    'premium-corporate-polo',
+    '240 GSM mercerised-finish poly-cotton corporate polo engineered for wrinkle resistance and sharp executive presentation.',
+    'Blends rich combed cotton comfort with spun polyester durability so garments stay crisp throughout long office, retail and hospitality shifts.',
+    ['/images/cat-corporate-uniforms.jpg', '/images/cat-polo.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'White', 'Heather Grey', 'Black', 'Royal Blue'],
+    [
+      { label: 'Fabric', value: '60/40 Combed Cotton-Polyester Pique' },
+      { label: 'GSM', value: '240 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'High-density corporate crest embroidery, custom dyed buttons and woven private neck labels.'
+  ),
+  makeProduct(
+    'p-3',
+    'polo-t-shirts',
+    'Custom Logo Polo T-Shirt',
+    'custom-logo-polo-t-shirt',
+    'Tailor-made collared polo t-shirts in institutional brand shades with precision multi-needle logo embroidery.',
+    'Designed specifically for organisations seeking coordinated brand colours, contrast tipping on collar and cuffs, and crisp embroidered emblems.',
+    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL'],
+    ['Navy Blue', 'Magenta / Maroon', 'Orange', 'White', 'Custom Pantone Shade'],
+    [
+      { label: 'Fabric', value: '220 – 240 GSM Cotton / PC Pique' },
+      { label: 'Branding', value: 'Multi-head embroidery & HD screen print' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Front chest logo embroidery, back brand typography printing and custom colour matching.'
+  ),
+  makeProduct(
+    'p-4',
+    'polo-t-shirts',
+    'Sports Polo T-Shirt',
+    'sports-polo-t-shirt',
+    'Lightweight moisture-wicking athletic polo t-shirt crafted for coaches, sports officials, academies and outdoor teams.',
+    'Constructed with breathable micro-pique polyester knit that draws sweat away rapidly while maintaining a smart collared silhouette on the field.',
+    ['/images/cat-view-all.jpg', '/images/cat-sportswear.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'Royal Blue', 'White', 'Orange', 'Black'],
+    [
+      { label: 'Fabric', value: '180 GSM Dry-Fit Micro-Pique Polyester' },
+      { label: 'Minimum Bulk Order', value: '30 Pieces' },
+    ],
+    'Sublimated accent panels, embroidered club crest and printed back titles.'
+  ),
+
+  // Round Neck T-Shirts (4)
+  makeProduct(
+    'p-5',
+    'round-neck-t-shirts',
+    'Classic Round Neck T-Shirt',
+    'classic-round-neck-t-shirt',
+    '180 GSM bio-washed 100% combed cotton crew-neck t-shirt with sag-resistant Lycra ribbed collar.',
+    'An everyday wholesale staple sewn with compact single-jersey cotton for a smooth hand-feel, clean drape and reliable printability.',
+    ['/images/cat-round-neck.jpg', '/images/prod-round-neck-stack.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['White', 'Navy Blue', 'Magenta / Maroon', 'Black', 'Heather Grey'],
+    [
+      { label: 'Fabric', value: '100% Super Combed Single Jersey Cotton' },
+      { label: 'GSM', value: '180 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Plastisol screen printing, water-based soft prints, DTF graphics and chest embroidery.'
+  ),
+  makeProduct(
+    'p-6',
+    'round-neck-t-shirts',
+    'Premium Cotton T-Shirt',
+    'premium-cotton-t-shirt',
+    '200 GSM heavy compact-spun silicone bio-washed cotton t-shirt offering superior opacity and luxury softness.',
+    'Built for premium merchandise lines, corporate gifting and upscale retail basics with double-needle shoulder and bottom hem reinforcement.',
+    ['/images/prod-round-neck-stack.jpg', '/images/cat-round-neck.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL'],
+    ['Magenta / Maroon', 'Navy Blue', 'White', 'Black', 'Bottle Green'],
+    [
+      { label: 'Fabric', value: '100% Compact Combed Silicone Bio-Wash Cotton' },
+      { label: 'GSM', value: '200 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Puff print, HD screen print, tonal embroidery and custom woven neck labels.'
+  ),
+  makeProduct(
+    'p-7',
+    'round-neck-t-shirts',
+    'Oversized Round Neck T-Shirt',
+    'oversized-round-neck-t-shirt',
+    '220 – 240 GSM heavyweight jersey drop-shoulder oversized crew neck for youth brands and college fests.',
+    'Features a contemporary relaxed drop-shoulder silhouette, wide ribbed crew collar and structured heavyweight cotton drape.',
+    ['/images/cat-round-neck.jpg', '/images/about-threads.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL'],
+    ['White', 'Black', 'Navy Blue', 'Magenta / Maroon', 'Heather Grey'],
+    [
+      { label: 'Fabric', value: '100% Combed Heavy Jersey / Loopknit Cotton' },
+      { label: 'GSM', value: '220 – 240 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Large back graphic screen prints, DTF full-colour artwork and puff ink branding.'
+  ),
+  makeProduct(
+    'p-8',
+    'round-neck-t-shirts',
+    'Custom Printed T-Shirt',
+    'custom-printed-t-shirt',
+    'Smooth-surface poly-cotton and combed cotton round neck t-shirt optimised for vibrant multi-colour bulk printing.',
+    'Engineered to deliver sharp ink adhesion and wash-resistant print clarity for marathons, institutional drives and bulk promotions.',
+    ['/images/prod-round-neck-stack.jpg', '/images/cat-customised-tshirts.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['White', 'Orange', 'Navy Blue', 'Royal Blue', 'Magenta / Maroon'],
+    [
+      { label: 'Fabric', value: '160 – 180 GSM Combed Cotton or Poly-Cotton' },
+      { label: 'Minimum Bulk Order', value: '100 Pieces' },
+    ],
+    'Front, back and sleeve multi-colour logo printing with size-sorted packaging.'
+  ),
+
+  // Cricket Jerseys (4)
+  makeProduct(
+    'p-9',
+    'cricket-jerseys',
+    'Custom Cricket Jersey',
+    'custom-cricket-jersey',
+    'Pro-grade Dry-Fit micro-mesh cricket jersey personalised with team colours, crest, player names and numbers.',
+    'Tailored for clubs, corporate tournaments and cricket academies with athletic raglan sleeves for unrestricted mobility.',
+    ['/images/cat-cricket-jersey.jpg', '/images/prod-cricket-mannequin.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'Orange', 'Royal Blue', 'Magenta / Maroon'],
+    [
+      { label: 'Fabric', value: '100% Moisture-Wicking Dry-Fit Micro-Mesh' },
+      { label: 'GSM', value: '160 – 180 GSM' },
+      { label: 'Minimum Bulk Order', value: '15 Pieces' },
+    ],
+    'Full-garment sublimation artwork, player name & number printing and sponsor logos.'
+  ),
+  makeProduct(
+    'p-10',
+    'cricket-jerseys',
+    'Team Cricket Uniform',
+    'team-cricket-uniform',
+    'Coordinated match-day cricket jersey and athletic trouser kit engineered for tournament durability and breathability.',
+    'Complete two-piece team cricket uniform set pairing a ventilated mesh upper jersey with 4-way stretch cricket lowers.',
+    ['/images/prod-cricket-mannequin.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Navy & Orange', 'Royal Blue & Gold', 'White Test Kit'],
+    [
+      { label: 'Jersey Fabric', value: '170 GSM Honeycomb Dry-Fit Mesh' },
+      { label: 'Trouser Fabric', value: '220 GSM 4-Way Stretch Super Poly Knit' },
+      { label: 'Minimum Bulk Order', value: '15 Sets' },
+    ],
+    'Matched jersey and trouser side-panel sublimation and team crest branding.'
+  ),
+  makeProduct(
+    'p-11',
+    'cricket-jerseys',
+    'Premium Sports Jersey',
+    'premium-sports-jersey',
+    'Dual-texture breathable jacquard mesh sports jersey featuring ventilated side zones for peak summer performance.',
+    'Combines smooth micro-interlock front panels with laser-breathable mesh underarms to accelerate airflow during intense match play.',
+    ['/images/cat-cricket-jersey.jpg', '/images/cat-sportswear.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'Royal Blue', 'Black & Orange', 'Magenta & Navy'],
+    [
+      { label: 'Fabric', value: '175 GSM Dual-Knit Micro-Interlock & Air-Mesh' },
+      { label: 'Minimum Bulk Order', value: '20 Pieces' },
+    ],
+    'High-definition sublimation, heat-transfer athletic crests and sleeve sponsor badges.'
+  ),
+  makeProduct(
+    'p-12',
+    'cricket-jerseys',
+    'Sublimation Cricket Jersey',
+    'sublimation-cricket-jersey',
+    'Edge-to-edge fade-proof digital sublimation cricket jersey locking vivid geometric team graphics into the yarn.',
+    'Zero-peel, zero-crack sublimation technology ensures graphics remain vibrant and breathable without adding weight to the fabric.',
+    ['/images/prod-cricket-mannequin.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Custom Full-Sublimation Artwork', 'Navy & Orange', 'Magenta & White'],
+    [
+      { label: 'Fabric', value: '165 GSM Sublimation-Grade Micro-Polyester' },
+      { label: 'Minimum Bulk Order', value: '15 Pieces' },
+    ],
+    'Unlimited colour gradients, custom team patterns, player roster names and tournament logos.'
+  ),
+
+  // School Uniforms (4)
+  makeProduct(
+    'p-13',
+    'school-uniforms',
+    'School Boys Uniform',
+    'school-boys-uniform',
+    'Crisp easy-iron poly-cotton school shirt and hard-wearing suiting trouser/shorts ensemble for daily classroom wear.',
+    'Tailored with reinforced pocket corners, colour-fast yarns and sturdy buttons built to handle active school routines.',
+    ['/images/cat-school-uniform.jpg', '/images/prod-school-mannequin.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
+    ['White & Navy', 'Sky Blue & Navy', 'White & Grey'],
+    [
+      { label: 'Shirt Fabric', value: '67/33 Poly-Cotton Easy-Care Shirting' },
+      { label: 'Bottom Fabric', value: 'Heavy-Duty Poly-Viscose Uniform Suiting' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'Embroidered or woven school pocket crest, custom check/stripe shirting and matching ties.'
+  ),
+  makeProduct(
+    'p-14',
+    'school-uniforms',
+    'School Girls Uniform',
+    'school-girls-uniform',
+    'Neatly tailored school pinafore tunic, pleated skirt/salwar option and crisp collared uniform blouse.',
+    'Pattern-graded across primary, middle and high-school age groups for comfortable movement and permanent pleat retention.',
+    ['/images/prod-school-mannequin.jpg', '/images/cat-school-uniform.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
+    ['Navy & White', 'Grey & White', 'Maroon Check & White'],
+    [
+      { label: 'Tunic / Skirt Fabric', value: 'Crease-Resistant Poly-Viscose Suiting' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'School monogram embroidery, coordinated striped ties, belts and house badges.'
+  ),
+  makeProduct(
+    'p-15',
+    'school-uniforms',
+    'School Sports Uniform',
+    'school-sports-uniform',
+    'Vibrant house-colour PT polo t-shirt and matching athletic track pant/shorts for school sports days.',
+    'Available in all four standard house colours (Red, Blue, Green, Yellow) as well as custom institutional palettes.',
+    ['/images/cat-sportswear.jpg', '/images/cat-school-uniform.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
+    ['House Red', 'House Royal Blue', 'House Bottle Green', 'House Gold'],
+    [
+      { label: 'Top Fabric', value: '210 GSM Poly-Cotton Pique or Dry-Fit Mesh' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'School crest chest embroidery, printed school name on back and contrast collars.'
+  ),
+  makeProduct(
+    'p-16',
+    'school-uniforms',
+    'Custom School Uniform',
+    'custom-school-uniform',
+    'End-to-end institutional uniform manufacturing programme tailored to your school trust’s exact fabric shade and pattern specs.',
+    'We partner directly with schools, colleges and uniform distributors for annual bulk supply with guaranteed shade continuity.',
+    ['/images/cat-school-uniform.jpg', '/images/embroidery-detail.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Custom School Palette', 'Navy Blue', 'Sky Blue', 'Magenta / Maroon'],
+    [
+      { label: 'Program Scope', value: 'Regular Uniforms, House Kits & Winter Tracksuits' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'Bespoke yarn-dyed checks/stripes, computerised school crest badges and institutional labels.'
+  ),
+
+  // Tracksuits (4)
+  makeProduct(
+    'p-17',
+    'tracksuits',
+    'Premium Sports Tracksuit',
+    'premium-sports-tracksuit',
+    'Sleek 250 GSM Super Poly athletic full-zip track jacket and tapered lower with crisp contrast sleeve stripes.',
+    'Designed for athletes, sports clubs and institutional squads seeking a structured modern silhouette and durable zippers.',
+    ['/images/cat-track-suit.jpg', '/images/prod-tracksuit-mannequin.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue & White', 'Black & Orange', 'Royal Blue & White'],
+    [
+      { label: 'Fabric', value: '250 GSM 4-Way Comfort Super Poly Tricot' },
+      { label: 'Minimum Bulk Order', value: '30 Sets' },
+    ],
+    'Embroidered chest emblem, printed back team/institution title and custom contrast stripes.'
+  ),
+  makeProduct(
+    'p-18',
+    'tracksuits',
+    'School Tracksuit',
+    'school-tracksuit',
+    'Warm brushed-inner winter and sports tracksuit built for school students across primary to senior secondary grades.',
+    'Provides dependable morning warmth, abrasion-resistant knees and easy-wash care for daily winter school assemblies.',
+    ['/images/prod-tracksuit-mannequin.jpg', '/images/cat-track-suit.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
+    ['Navy Blue', 'Black', 'Bottle Green', 'Maroon & Navy'],
+    [
+      { label: 'Fabric', value: '260 GSM Brushed Fleece-Back Super Poly Knit' },
+      { label: 'Minimum Bulk Order', value: '50 Sets' },
+    ],
+    'School badge embroidery on chest, house-colour side piping and printed school name on back.'
+  ),
+  makeProduct(
+    'p-19',
+    'tracksuits',
+    'Team Training Tracksuit',
+    'team-training-tracksuit',
+    'Lightweight breathable micro-stretch training tracksuit with mesh lining for pre-match warmups and travel kits.',
+    'Ideal for cricket squads, football academies, university contingents and corporate tournament teams.',
+    ['/images/cat-track-suit.jpg', '/images/cat-sportswear.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy & Orange', 'Royal Blue', 'Black', 'Charcoal & Magenta'],
+    [
+      { label: 'Outer Shell', value: 'Micro-Stretch Polyester Active Knit' },
+      { label: 'Minimum Bulk Order', value: '25 Sets' },
+    ],
+    'Club crest embroidery, player initials/numbers and sponsor back prints.'
+  ),
+  makeProduct(
+    'p-20',
+    'tracksuits',
+    'Custom Tracksuit',
+    'custom-tracksuit',
+    'Fully customisable institutional and corporate tracksuit tailored with bespoke colour blocking, piping and branding.',
+    'Choose your exact jacket panel colours, collar height, cuff style and branding applications for a unified team identity.',
+    ['/images/prod-tracksuit-mannequin.jpg', '/images/embroidery-detail.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Custom Brand Palette', 'Navy Blue', 'Magenta / Maroon', 'Orange & Navy'],
+    [
+      { label: 'Fabric Options', value: '240 – 280 GSM Super Poly, Interlock or Loopknit' },
+      { label: 'Minimum Bulk Order', value: '30 Sets' },
+    ],
+    'Multi-location embroidery, HD screen/DTF prints and custom branded labels.'
+  ),
+
+  // Sportswear (4)
+  makeProduct(
+    'p-21',
+    'sportswear',
+    'Training T-Shirt',
+    'training-t-shirt',
+    'Ultra-light 160 GSM Dry-Fit athletic training crew-neck t-shirt engineered for rapid sweat dispersion.',
+    'Keeps athletes dry and comfortable during high-intensity drills, gym sessions, marathons and academy coaching camps.',
+    ['/images/cat-sportswear.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Royal Blue', 'Navy Blue', 'Orange', 'Black', 'White'],
+    [
+      { label: 'Fabric', value: '100% Dry-Fit Dot-Mesh Polyester' },
+      { label: 'GSM', value: '160 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Reflective or HD chest logo print, back academy branding and sublimation colour options.'
+  ),
+  makeProduct(
+    'p-22',
+    'sportswear',
+    'Sports Shorts',
+    'sports-shorts',
+    'Breathable 4-way stretch athletic training shorts with deep zippered pockets and secure drawstring waistband.',
+    'Built for sports academies, school PT kits and institutional teams with quick-dry fabric and reinforced stitching.',
+    ['/images/cat-sportswear.jpg', '/images/prod-tracksuit-mannequin.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Navy Blue', 'Black', 'Royal Blue', 'Charcoal Grey'],
+    [
+      { label: 'Fabric', value: '190 GSM 4-Way Stretch Micro-Polyester Knit' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Thigh logo embroidery/print and contrast side piping matched to team jerseys.'
+  ),
+  makeProduct(
+    'p-23',
+    'sportswear',
+    'Athletic Jersey',
+    'athletic-jersey',
+    'Versatile multi-sport performance jersey suitable for football, kabaddi, volleyball, athletics and inter-college tournaments.',
+    'Engineered for high tear strength and unrestricted movement with fade-proof sublimated colour panels.',
+    ['/images/prod-cricket-mannequin.jpg', '/images/cat-sportswear.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Navy & Orange', 'Magenta & Navy', 'Royal Blue & White'],
+    [
+      { label: 'Fabric', value: '170 GSM Interlock Dry-Fit Performance Polyester' },
+      { label: 'Minimum Bulk Order', value: '20 Pieces' },
+    ],
+    'Player numbers front & back, team crest, tournament badge and sponsor prints.'
+  ),
+  makeProduct(
+    'p-24',
+    'sportswear',
+    'Team Sportswear',
+    'team-sportswear',
+    'Coordinated top-and-bottom team activewear kit unifying athletes across matches, warmups and medal ceremonies.',
+    'Complete wholesale sports kit package tailored in matching team colours across youth and adult size runs.',
+    ['/images/cat-track-suit.jpg', '/images/cat-sportswear.jpg'],
+    ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue & White', 'Royal Blue & Orange', 'Black & Magenta'],
+    [
+      { label: 'Kit Options', value: 'Jersey + Shorts OR Jersey + Track Lower' },
+      { label: 'Minimum Bulk Order', value: '25 Kits' },
+    ],
+    'Unified team crest, player name/number roster customisation and custom colour panels.'
+  ),
+
+  // Corporate Uniforms (4)
+  makeProduct(
+    'p-25',
+    'corporate-uniforms',
+    'Corporate Polo Uniform',
+    'corporate-polo-uniform',
+    'Executive collared staff uniform polo t-shirt delivering a cohesive, professional brand image across teams and branches.',
+    'Trusted by corporate offices, IT parks, logistics companies and retail chains for durable daily staff uniforms.',
+    ['/images/cat-corporate-uniforms.jpg', '/images/cat-polo.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'White', 'Black', 'Heather Grey', 'Magenta / Maroon'],
+    [
+      { label: 'Fabric', value: '230 GSM Combed Poly-Cotton Honeycomb Pique' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Precision chest & sleeve corporate logo embroidery and department colour coding.'
+  ),
+  makeProduct(
+    'p-26',
+    'corporate-uniforms',
+    'Office T-Shirt',
+    'office-t-shirt',
+    'Smart-casual Friday and everyday office crew/polo t-shirt crafted from breathable bio-washed combed cotton.',
+    'Offers all-day comfort with minimal creasing and subtle tonal or contrast brand embroidery.',
+    ['/images/cat-polo.jpg', '/images/cat-corporate-uniforms.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Navy Blue', 'White', 'Sky Blue', 'Heather Grey', 'Black'],
+    [
+      { label: 'Fabric', value: '200 – 220 GSM Combed Cotton Knit' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Subtle chest monogram embroidery, onboarding kit packaging and custom brand neck prints.'
+  ),
+  makeProduct(
+    'p-27',
+    'corporate-uniforms',
+    'Staff Uniform',
+    'staff-uniform',
+    'Heavy-duty workwear polo and crew uniform t-shirts built for factory floors, hospitality and field staff.',
+    'Engineered with reinforced shoulder seams, fade-resistant dark shades and breathable knit for operational teams.',
+    ['/images/showroom-collection.jpg', '/images/cat-corporate-uniforms.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'Black', 'Heather Grey', 'Bottle Green', 'Royal Blue'],
+    [
+      { label: 'Fabric', value: '220 GSM High-Tenacity Spun Poly-Cotton' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Company logo embroidery on chest, reflective safety strip option and back staff role print.'
+  ),
+  makeProduct(
+    'p-28',
+    'corporate-uniforms',
+    'Custom Company Uniform',
+    'custom-company-uniform',
+    'Bespoke multi-department corporate apparel programme manufactured to match your official brand guidelines.',
+    'From contrast placket linings and Pantone-matched collar tipping to multi-location embroidery for growing enterprises.',
+    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Custom Brand Palette', 'Navy Blue', 'Magenta / Maroon', 'Orange', 'White'],
+    [
+      { label: 'Fabric Range', value: '180 – 250 GSM Cotton, PC Pique or Dry-Fit' },
+      { label: 'Minimum Bulk Order', value: '100 Pieces' },
+    ],
+    'Custom Pantone dyeing, contrast plackets, embroidery and branded packaging.'
+  ),
+
+  // Customised T-Shirts (4)
+  makeProduct(
+    'p-29',
+    'customised-t-shirts',
+    'Custom Logo T-Shirt',
+    'custom-logo-t-shirt',
+    'Premium polo and crew-neck t-shirts customised with crisp computerised logo embroidery or high-definition chest branding.',
+    'Ideal for businesses, startups, alumni meets and clubs looking for long-lasting embroidered or printed logo apparel.',
+    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'White', 'Magenta / Maroon', 'Orange', 'Black'],
+    [
+      { label: 'Styles Available', value: 'Collared Polo T-Shirt & Crew Round Neck' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Digitised stitch-file creation for your logo, chest/sleeve placement and custom colours.'
+  ),
+  makeProduct(
+    'p-30',
+    'customised-t-shirts',
+    'Printed Promotional T-Shirt',
+    'printed-promotional-t-shirt',
+    'Cost-effective, durable bulk promotional t-shirts with vivid front-and-back branding for marketing campaigns.',
+    'Manufactured at scale at our Nagpur unit to meet tight campaign deadlines without compromising stitch neatness.',
+    ['/images/prod-round-neck-stack.jpg', '/images/cat-customised-tshirts.jpg'],
+    ['S', 'M', 'L', 'XL', 'XXL'],
+    ['White', 'Orange', 'Navy Blue', 'Magenta / Maroon', 'Royal Blue'],
+    [
+      { label: 'Fabric', value: '160 – 180 GSM Poly-Cotton or Combed Cotton' },
+      { label: 'Minimum Bulk Order', value: '100 Pieces' },
+    ],
+    'Bold campaign slogans, brand logos on front & back and size-sorted carton packing.'
+  ),
+  makeProduct(
+    'p-31',
+    'customised-t-shirts',
+    'Event T-Shirt',
+    'event-t-shirt',
+    'Vibrant coordinated group t-shirts for corporate offsites, college festivals, marathons, exhibitions and community events.',
+    'Breathable all-day fabrics available in rich solid hues so organisers, volunteers and participants stand out clearly.',
+    ['/images/cat-view-all.jpg', '/images/prod-round-neck-stack.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Magenta / Maroon', 'Orange', 'Navy Blue', 'White', 'Sky Blue'],
+    [
+      { label: 'Fabric Options', value: '180 GSM Bio-Wash Cotton or 160 GSM Dry-Fit' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Event theme artwork, sponsor logo grids, volunteer role tags and custom colour coding.'
+  ),
+  makeProduct(
+    'p-32',
+    'customised-t-shirts',
+    'Bulk Custom T-Shirt',
+    'bulk-custom-t-shirt',
+    'Factory-direct large-volume custom apparel manufacturing for wholesalers, private-label brands and institutional tenders.',
+    'Full OEM/private-label capability from fabric knitting and GSM selection to custom pattern grading, branding and dispatch.',
+    ['/images/showroom-collection.jpg', '/images/cat-view-all.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Navy Blue', 'White', 'Magenta / Maroon', 'Orange', 'Black', 'Custom Pantone Shade'],
+    [
+      { label: 'Manufacturing Mode', value: 'Factory-Direct OEM & Wholesale Bulk Supply' },
+      { label: 'Minimum Bulk Order', value: '100+ Pieces' },
+    ],
+    'Complete customisation of fabric blend, GSM, collar style, embroidery/printing and packaging.'
+  ),
+];
