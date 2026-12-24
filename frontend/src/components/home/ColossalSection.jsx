@@ -4,6 +4,7 @@ const SLIDES = [
   { image: '/images/carousel-2.jpg', alt: 'MK Textiles wholesale garments' },
   { image: '/images/carousel-3.webp', alt: 'MK Textiles chef uniforms' },
   { image: '/images/carousel-caps.png', alt: 'MK Textiles caps', objectPosition: 'object-[center_60%]' },
+  { image: '/images/carousel-school.png', alt: 'MK Textiles school uniform collection', objectPosition: 'object-[center_32%]' },
 ];
 
 const INTERVAL = 4000;

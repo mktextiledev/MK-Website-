@@ -48,18 +48,21 @@ export function Header() {
     >
       {/* ── Row 1: white top bar ─────────────────────────────────────── */}
       <div className="bg-white border-b border-slate-200/80">
-        <div className="container flex h-16 lg:h-[70px] items-center justify-between gap-4">
+        <div className="container flex h-16 lg:h-[70px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
           <Link
             to="/"
             onClick={closeMobile}
-            className="shrink-0 flex items-center transition-opacity duration-200 hover:opacity-85 focus:outline-none"
+            className="shrink-0 justify-self-start flex items-center transition-opacity duration-200 hover:opacity-85 focus:outline-none"
             aria-label="MK Textiles Home"
           >
             <BrandLogo />
           </Link>
 
-          {/* Desktop page links + CTA */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Page Navigation">
+          {/* Desktop page links — centered */}
+          <nav
+            className="hidden lg:flex items-center justify-center gap-6 justify-self-center"
+            aria-label="Page Navigation"
+          >
             {[
               { label: 'Home', to: '/', end: true },
               { label: 'About Us', to: '/about' },
@@ -72,7 +75,7 @@ export function Header() {
                 end={end}
                 className={({ isActive }) =>
                   cn(
-                    'nav-underline py-2 text-sm font-semibold transition-colors duration-200',
+                    'nav-underline py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-200',
                     isActive
                       ? 'nav-underline-active text-brand-magenta'
                       : 'text-brand-navy hover:text-brand-magenta'
@@ -82,15 +85,18 @@ export function Header() {
                 {label}
               </NavLink>
             ))}
+          </nav>
 
-            <Button asChild variant="pillGradient" className="px-6 h-11 ml-2">
+          {/* Desktop CTA */}
+          <div className="hidden lg:flex items-center justify-self-end">
+            <Button asChild variant="pillGradient" className="px-6 h-11">
               <a href={getGeneralQuoteWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                 <MessageCircleMore className="h-4 w-4" />
                 <span>Get a Quote</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
-          </nav>
+          </div>
 
           {/* Mobile hamburger */}
           <button
