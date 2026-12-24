@@ -28,9 +28,11 @@ function getActiveFallbackStore() {
 function isBackendUnreachable(err) {
   // Vite dev proxy returns HTTP 500 when localhost:5000 is offline (ECONNREFUSED),
   // gateways return 502/503/504, and direct network errors have !err.response.
-  // Live backend "not found / inactive" responses return HTTP 404 (< 500).
+  // Static hosts (Vercel/Netlify/etc.) return HTTP 404 without the Express backend's
+  // JSON shape `{ success: false, message }`, whereas real backend 404s include `success: false`.
   if (!err.response) return true;
   if (err.response.status >= 500) return true;
+  if (err.response.status === 404 && err.response.data?.success !== false) return true;
   return false;
 }
 
