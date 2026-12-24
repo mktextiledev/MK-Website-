@@ -1,276 +1,368 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  ChevronDown,
   Menu,
   X,
   ArrowRight,
   MessageCircleMore,
   Phone,
+  ChevronDown,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from '@/components/ui/dropdown-menu';
-import { useCatalog } from '@/hooks/useCatalog';
 import { getGeneralQuoteWhatsAppUrl } from '@/utils/whatsapp';
-import { BUSINESS_INFO } from '@/utils/constants';
+import { BUSINESS_INFO, NAV_CATEGORIES_MENU } from '@/utils/constants';
 import { cn } from '@/utils/cn';
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileCatOpen, setMobileCatOpen] = useState(false);
+  const [mobileGroup, setMobileGroup] = useState(null);
   const [scrolled, setScrolled] = useState(false);
-  const { categories } = useCatalog();
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 14);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 10);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isProductsActive = location.pathname.startsWith('/products');
-
-  const navLinkClass = ({ isActive }) =>
-    cn(
-      'nav-underline py-2 text-[15px] font-semibold transition-colors duration-200',
-      isActive
-        ? 'nav-underline-active text-brand-magenta'
-        : 'text-brand-navy hover:text-brand-magenta'
-    );
-
   const closeMobile = () => {
     setMobileOpen(false);
-    setMobileProductsOpen(false);
+    setMobileCatOpen(false);
+    setMobileGroup(null);
   };
+
+  const isGroupActive = (group) =>
+    group.children.some(
+      (c) => location.pathname === `/products/category/${c.slug}`
+    ) || location.pathname === group.to;
 
   return (
     <header
       className={cn(
-        'animate-nav-enter sticky top-0 z-40 w-full border-b transition-[background-color,box-shadow,border-color] duration-300',
-        scrolled
-          ? 'border-slate-200/80 bg-white/95 backdrop-blur-md shadow-[0_8px_28px_-8px_rgba(16,31,60,0.09)]'
-          : 'border-slate-100 bg-white'
+        'animate-nav-enter sticky top-0 z-40 w-full transition-shadow duration-300',
+        scrolled && 'shadow-[0_6px_24px_-4px_rgba(0,0,0,0.22)]'
       )}
     >
-      <div className="container flex h-16 lg:h-20 items-center justify-between gap-3 sm:gap-4">
-        {/* Logo */}
-        <Link
-          to="/"
-          onClick={closeMobile}
-          className="shrink-0 flex items-center transition-opacity duration-200 hover:opacity-90 focus:outline-none"
-          aria-label="MK Textiles Home"
-        >
-          <BrandLogo />
-        </Link>
+      {/* ── Row 1: white top bar ─────────────────────────────────────── */}
+      <div className="bg-white border-b border-slate-200/80">
+        <div className="container flex h-16 lg:h-[70px] items-center justify-between gap-4">
+          <Link
+            to="/"
+            onClick={closeMobile}
+            className="shrink-0 flex items-center transition-opacity duration-200 hover:opacity-85 focus:outline-none"
+            aria-label="MK Textiles Home"
+          >
+            <BrandLogo />
+          </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
-          <NavLink to="/" end className={navLinkClass}>
-            Home
-          </NavLink>
-
-          <NavLink to="/about" className={navLinkClass}>
-            About Us
-          </NavLink>
-
-          {/* Products Dropdown */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={cn(
-                  'group nav-underline inline-flex items-center gap-1.5 py-2 text-[15px] font-semibold transition-colors duration-200 focus:outline-none',
-                  isProductsActive
-                    ? 'nav-underline-active text-brand-magenta'
-                    : 'text-brand-navy hover:text-brand-magenta'
-                )}
+          {/* Desktop page links + CTA */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Page Navigation">
+            {[
+              { label: 'Home', to: '/', end: true },
+              { label: 'About Us', to: '/about' },
+              { label: 'Manufacturing', to: '/manufacturing' },
+              { label: 'Contact Us', to: '/contact' },
+            ].map(({ label, to, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  cn(
+                    'nav-underline py-2 text-sm font-semibold transition-colors duration-200',
+                    isActive
+                      ? 'nav-underline-active text-brand-magenta'
+                      : 'text-brand-navy hover:text-brand-magenta'
+                  )
+                }
               >
-                <span>Products</span>
-                <ChevronDown className="h-4 w-4 opacity-75 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuItem
-                onSelect={() => navigate('/products')}
-                className="font-semibold text-brand-navy"
-              >
-                All Apparel Products
-              </DropdownMenuItem>
-              {categories.length > 0 && <DropdownMenuSeparator />}
-              {categories.map((cat) => (
-                <DropdownMenuItem
-                  key={cat._id || cat.slug}
-                  onSelect={() => navigate(`/products/category/${cat.slug}`)}
-                >
-                  {cat.name}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                {label}
+              </NavLink>
+            ))}
 
-          <NavLink to="/manufacturing" className={navLinkClass}>
-            Manufacturing
-          </NavLink>
+            <Button asChild variant="pillGradient" className="px-6 h-11 ml-2">
+              <a href={getGeneralQuoteWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+                <MessageCircleMore className="h-4 w-4" />
+                <span>Get a Quote</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </Button>
+          </nav>
 
-          <NavLink to="/contact" className={navLinkClass}>
-            Contact Us
-          </NavLink>
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          <Button asChild variant="pillGradient" className="px-6 h-11">
-            <a
-              href={getGeneralQuoteWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircleMore className="h-4 w-4" />
-              <span>Get a Quote</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-            </a>
-          </Button>
+          {/* Mobile hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((p) => !p)}
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-brand-surface/60 text-brand-navy transition-colors hover:bg-brand-surface active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-magenta"
+            aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-brand-surface/60 text-brand-navy transition-colors duration-150 hover:bg-brand-surface active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-magenta"
-          aria-label="Toggle Menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="animate-drawer-down lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-100 bg-white shadow-elevated">
-          <div className="container py-4 flex flex-col gap-1">
+      {/* ── Row 2: magenta category bar — matches footer band ────────── */}
+      <div className="hidden lg:block bg-brand-magenta">
+        <div className="container">
+          <nav className="flex items-end justify-center" aria-label="Category Navigation">
+
+            {/* All Products — plain link */}
             <NavLink
-              to="/"
+              to="/products"
               end
-              onClick={closeMobile}
               className={({ isActive }) =>
                 cn(
-                  'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
+                  'px-4 pb-2.5 pt-2.5 text-[12.5px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap border-b-[3px]',
                   isActive
-                    ? 'bg-brand-magenta-light text-brand-magenta'
-                    : 'text-brand-navy hover:bg-brand-surface'
+                    ? 'border-white text-white'
+                    : 'border-transparent text-white/75 hover:text-white'
                 )
               }
             >
-              Home
+              All Products
             </NavLink>
 
-            <NavLink
-              to="/about"
-              onClick={closeMobile}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
-                  isActive
-                    ? 'bg-brand-magenta-light text-brand-magenta'
-                    : 'text-brand-navy hover:bg-brand-surface'
-                )
+            {/* Groups with hover dropdown */}
+            {NAV_CATEGORIES_MENU.groups.map((group) => {
+              const active = isGroupActive(group);
+
+              // ── Leaf link (Customized — no children, no columns) ──────
+              if (!group.children?.length && !group.columns) {
+                return (
+                  <Link
+                    key={group.label}
+                    to={group.to}
+                    className={cn(
+                      'px-4 pb-2.5 pt-2.5 text-[12.5px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap border-b-[3px]',
+                      location.pathname.startsWith(group.to)
+                        ? 'border-white text-white'
+                        : 'border-transparent text-white/75 hover:text-white'
+                    )}
+                  >
+                    {group.label}
+                  </Link>
+                );
               }
-            >
-              About Us
-            </NavLink>
 
-            {/* Mobile Products Accordion */}
+              // ── Multi-column mega-menu (Sports) ───────────────────────
+              if (group.columns) {
+                return (
+                  <div key={group.label} className="group relative flex items-stretch">
+                    <button
+                      type="button"
+                      className={cn(
+                        'flex items-center gap-1 px-4 pb-2.5 pt-2.5 text-[12.5px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap border-b-[3px]',
+                        active
+                          ? 'border-white text-white'
+                          : 'border-transparent text-white/75 hover:text-white'
+                      )}
+                    >
+                      {group.label}
+                      <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                    </button>
+
+                    {/* Wide multi-column panel */}
+                    <div
+                      className={cn(
+                        'absolute left-1/2 top-full z-50 -translate-x-1/2',
+                        'invisible opacity-0 translate-y-1',
+                        'transition-all duration-200 ease-out',
+                        'group-hover:visible group-hover:opacity-100 group-hover:translate-y-0',
+                        'group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
+                      )}
+                    >
+                      <div className="mt-0 overflow-hidden rounded-b-xl bg-white shadow-[0_12px_32px_-6px_rgba(0,0,0,0.18)] border-t-2 border-brand-magenta">
+                        <div className="flex gap-0 divide-x divide-slate-100">
+                          {group.columns.map((col) => (
+                            <div key={col.heading} className="px-6 py-5 min-w-[190px]">
+                              <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-brand-magenta border-b border-brand-magenta/20 pb-2">
+                                {col.heading}
+                              </p>
+                              <ul className="space-y-0.5">
+                                {col.items.map((item) =>
+                                  item.slug ? (
+                                    <li key={item.label}>
+                                      <Link
+                                        to={`/products/category/${item.slug}`}
+                                        className={cn(
+                                          'block py-1.5 text-[13px] font-medium transition-colors',
+                                          location.pathname === `/products/category/${item.slug}`
+                                            ? 'text-brand-magenta font-bold'
+                                            : 'text-slate-700 hover:text-brand-magenta'
+                                        )}
+                                      >
+                                        {item.label}
+                                      </Link>
+                                    </li>
+                                  ) : (
+                                    <li key={item.label}>
+                                      <span className="block py-1.5 text-[13px] text-slate-400 cursor-default select-none">
+                                        {item.label}
+                                      </span>
+                                    </li>
+                                  )
+                                )}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="border-t border-slate-100 px-6 py-3">
+                          <Link
+                            to={group.to}
+                            className="text-[12px] font-extrabold uppercase tracking-wide text-brand-magenta hover:underline"
+                          >
+                            Shop All Sports →
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              // ── Simple single-column dropdown ─────────────────────────
+              return (
+                <div key={group.label} className="group relative flex items-stretch">
+                  <button
+                    type="button"
+                    className={cn(
+                      'flex items-center gap-1 px-4 pb-2.5 pt-2.5 text-[12.5px] font-bold uppercase tracking-wider transition-colors whitespace-nowrap border-b-[3px]',
+                      active
+                        ? 'border-brand-magenta text-white'
+                        : 'border-transparent text-white/70 hover:text-white'
+                    )}
+                  >
+                    {group.label}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
+                  </button>
+
+                  <div
+                    className={cn(
+                      'absolute left-1/2 top-full z-50 -translate-x-1/2 min-w-[160px]',
+                      'invisible opacity-0 translate-y-1',
+                      'transition-all duration-200 ease-out',
+                      'group-hover:visible group-hover:opacity-100 group-hover:translate-y-0',
+                      'group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0'
+                    )}
+                  >
+                    <div className="mt-0 overflow-hidden rounded-b-xl bg-white shadow-[0_12px_32px_-6px_rgba(0,0,0,0.18)] border-t-2 border-brand-magenta">
+                      {group.children.map((child) => (
+                        <Link
+                          key={child.slug}
+                          to={`/products/category/${child.slug}`}
+                          className={cn(
+                            'block px-4 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors',
+                            location.pathname === `/products/category/${child.slug}`
+                              ? 'bg-brand-magenta-light text-brand-magenta font-bold'
+                              : 'text-slate-700 hover:bg-brand-magenta-light hover:text-brand-magenta'
+                          )}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+
+      {/* ── Mobile Drawer ─────────────────────────────────────────────── */}
+      {mobileOpen && (
+        <div className="animate-drawer-down lg:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-slate-100 bg-white shadow-elevated">
+          <div className="container py-4 flex flex-col gap-1">
+
+            {[
+              { label: 'Home', to: '/', end: true },
+              { label: 'About Us', to: '/about' },
+              { label: 'Manufacturing', to: '/manufacturing' },
+              { label: 'Contact Us', to: '/contact' },
+            ].map(({ label, to, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                onClick={closeMobile}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
+                    isActive
+                      ? 'bg-brand-magenta-light text-brand-magenta'
+                      : 'text-brand-navy hover:bg-brand-surface'
+                  )
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+
+            {/* Mobile categories accordion */}
             <div>
               <button
                 type="button"
-                onClick={() => setMobileProductsOpen((prev) => !prev)}
-                className={cn(
-                  'flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold transition-colors',
-                  isProductsActive
-                    ? 'bg-brand-magenta-light text-brand-magenta'
-                    : 'text-brand-navy hover:bg-brand-surface'
-                )}
+                onClick={() => setMobileCatOpen((p) => !p)}
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-semibold text-brand-navy hover:bg-brand-surface transition-colors"
               >
-                <span>Products</span>
-                <ChevronDown
-                  className={cn(
-                    'h-4 w-4 transition-transform duration-200',
-                    mobileProductsOpen && 'rotate-180'
-                  )}
-                />
+                <span>Categories</span>
+                <ChevronDown className={cn('h-4 w-4 transition-transform duration-200', mobileCatOpen && 'rotate-180')} />
               </button>
-              {mobileProductsOpen && (
+
+              {mobileCatOpen && (
                 <div className="animate-drawer-down mt-1 ml-4 pl-3 border-l-2 border-brand-magenta/20 flex flex-col gap-1">
-                  <Link
-                    to="/products"
-                    onClick={closeMobile}
+                  <Link to="/products" onClick={closeMobile}
                     className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-magenta hover:bg-brand-magenta-light transition-colors"
-                  >
-                    View All Products
-                  </Link>
-                  {categories.map((cat) => (
-                    <Link
-                      key={cat._id || cat.slug}
-                      to={`/products/category/${cat.slug}`}
-                      onClick={closeMobile}
-                      className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-surface hover:text-brand-magenta transition-colors"
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
+                  >All Products</Link>
+
+                  {NAV_CATEGORIES_MENU.groups.map((group) => {
+                    if (group.children.length === 0 && !group.columns) {
+                      return (
+                        <Link key={group.label} to={group.to} onClick={closeMobile}
+                          className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-brand-surface hover:text-brand-magenta transition-colors"
+                        >{group.label}</Link>
+                      );
+                    }
+
+                    // Flatten columns into a single list for mobile
+                    const flatItems = group.columns
+                      ? group.columns.flatMap((col) => col.items.filter((i) => i.slug))
+                      : group.children;
+
+                    const open = mobileGroup === group.label;
+                    return (
+                      <div key={group.label}>
+                        <button
+                          type="button"
+                          onClick={() => setMobileGroup((p) => p === group.label ? null : group.label)}
+                          className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-brand-navy hover:bg-brand-surface hover:text-brand-magenta transition-colors"
+                        >
+                          <span>{group.label}</span>
+                          <ChevronDown className={cn('h-3.5 w-3.5 transition-transform duration-200', open && 'rotate-180')} />
+                        </button>
+                        {open && (
+                          <div className="mt-1 ml-3 pl-3 border-l-2 border-brand-magenta/20 flex flex-col gap-1">
+                            {flatItems.map((child) => (
+                              <Link key={child.slug + child.label} to={`/products/category/${child.slug}`} onClick={closeMobile}
+                                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-surface hover:text-brand-magenta transition-colors"
+                              >{child.label}</Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
-            <NavLink
-              to="/manufacturing"
-              onClick={closeMobile}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
-                  isActive
-                    ? 'bg-brand-magenta-light text-brand-magenta'
-                    : 'text-brand-navy hover:bg-brand-surface'
-                )
-              }
-            >
-              Manufacturing
-            </NavLink>
-
-            <NavLink
-              to="/contact"
-              onClick={closeMobile}
-              className={({ isActive }) =>
-                cn(
-                  'rounded-xl px-4 py-3 text-base font-semibold transition-colors',
-                  isActive
-                    ? 'bg-brand-magenta-light text-brand-magenta'
-                    : 'text-brand-navy hover:bg-brand-surface'
-                )
-              }
-            >
-              Contact Us
-            </NavLink>
-
             <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
               <Button asChild variant="pillGradient" className="w-full justify-center">
-                <a
-                  href={getGeneralQuoteWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMobile}
-                >
+                <a href={getGeneralQuoteWhatsAppUrl()} target="_blank" rel="noopener noreferrer" onClick={closeMobile}>
                   <MessageCircleMore className="h-4 w-4" />
                   <span>Get a Quote</span>
                   <ArrowRight className="h-4 w-4" />
@@ -283,6 +375,7 @@ export function Header() {
                 </a>
               </Button>
             </div>
+
           </div>
         </div>
       )}

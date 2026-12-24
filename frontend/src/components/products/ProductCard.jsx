@@ -27,7 +27,7 @@ export function ProductCard({ product, index = 0 }) {
         />
         {/* Category Label with Brand Orange Highlight Dot */}
         <div className="absolute left-3 top-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-navy/90 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-white shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-magenta/90 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-white shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" />
             <span>{categoryName}</span>
           </span>
@@ -67,13 +67,13 @@ export function ProductCard({ product, index = 0 }) {
           )}
         </div>
 
-        {/* Action Buttons: View Details & WhatsApp Enquiry (fits 360px cleanly) */}
-        <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 sm:gap-2.5">
+        {/* Action Buttons: View Details full-width, then WhatsApp Enquiry full-width */}
+        <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-slate-100 flex flex-col gap-2">
           <Button
             asChild
             variant="outline"
             size="sm"
-            className="w-full px-2.5 sm:px-3.5 text-[11.5px] sm:text-xs"
+            className="w-full text-xs"
           >
             <Link to={`/products/${product.slug}`}>
               <span>View Details</span>
@@ -83,9 +83,9 @@ export function ProductCard({ product, index = 0 }) {
 
           <Button
             asChild
-            variant="default"
+            variant="whatsapp"
             size="sm"
-            className="w-full px-2.5 sm:px-3.5 text-[11.5px] sm:text-xs"
+            className="w-full text-xs"
           >
             <a
               href={getProductWhatsAppUrl(product.name)}

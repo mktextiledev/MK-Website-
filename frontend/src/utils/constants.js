@@ -21,6 +21,70 @@ export const BUSINESS_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Plot+No.+35+Laxmi+Nagar+Wardhaman+Nagar+Pardi+Nagpur+441805+India',
 };
 
+export const NAV_CATEGORIES_MENU = {
+  label: 'Categories',
+  to: '/products',
+  groups: [
+    {
+      label: 'Uniform',
+      to: '/products',
+      children: [
+        { label: 'School', slug: 'school-uniforms' },
+        { label: 'Corporate', slug: 'corporate-uniforms' },
+      ],
+    },
+    {
+      label: 'Sports',
+      to: '/products',
+      // Multi-column mega-menu: each column has a heading + items
+      columns: [
+        {
+          heading: 'By Product',
+          items: [
+            { label: 'Cricket Jerseys', slug: 'cricket-jerseys', image: '/images/cat-cricket-jersey.jpg' },
+            { label: 'Tracksuits', slug: 'tracksuits', image: '/images/cat-track-suit.jpg' },
+            { label: 'Sportswear', slug: 'sportswear', image: '/images/cat-sportswear.jpg' },
+            { label: 'Polo T-Shirts', slug: 'polo-t-shirts', image: '/images/cat-polo.jpg' },
+          ],
+        },
+        {
+          heading: 'By Purpose',
+          items: [
+            { label: 'Team Jerseys', slug: 'cricket-jerseys', image: '/images/prod-cricket-mannequin.jpg' },
+            { label: 'Training Wear', slug: 'sportswear', image: '/images/cat-sportswear.jpg' },
+            { label: 'School Sports', slug: 'school-uniforms', image: '/images/cat-school-uniform.jpg' },
+          ],
+        },
+        {
+          heading: 'By Type',
+          items: [
+            { label: 'Full Tracksuits', slug: 'tracksuits', image: '/images/prod-tracksuit-mannequin.jpg' },
+            { label: 'Sublimation Jerseys', slug: 'cricket-jerseys', image: '/images/cat-cricket-jersey.jpg' },
+            { label: 'Dry-Fit T-Shirts', slug: 'sportswear', image: '/images/cat-sportswear.jpg' },
+            { label: 'Round Neck Tees', slug: 'round-neck-t-shirts', image: '/images/cat-round-neck.jpg' },
+          ],
+        },
+      ],
+      children: [], // kept for mobile accordion fallback
+    },
+    {
+      label: 'Customized',
+      to: '/products/category/customised-t-shirts',
+      children: [],
+    },
+    {
+      label: 'Hotel / Hospitals',
+      to: '/products',
+      children: [
+        { label: 'Towel / Cleaner', slug: 'towel-cleaner' },
+        { label: 'Duvet', slug: 'duvet' },
+        { label: 'Chef Cloth', slug: 'chef-cloth' },
+        { label: 'Apron', slug: 'apron' },
+      ],
+    },
+  ],
+};
+
 export const DEFAULT_HERO_BANNER = '/images/hero-banner.jpg';
 
 export const COMMON_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', 'Kids (24–34)'];

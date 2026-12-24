@@ -75,7 +75,7 @@ export function AboutPage() {
       />
 
       {/* Page Hero Banner */}
-      <section className="bg-brand-navy py-10 sm:py-20 text-white relative overflow-hidden">
+      <section className="bg-gradient-to-r from-brand-magenta to-brand-magenta-dark py-10 sm:py-20 text-white relative overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_80%_20%,#B80D50,transparent_50%)]"
@@ -237,7 +237,7 @@ export function AboutPage() {
           </div>
 
           {/* Bottom CTA Box */}
-          <div className="mt-14 rounded-3xl bg-brand-navy p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="mt-14 rounded-3xl bg-gradient-to-r from-brand-magenta to-brand-magenta-dark p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl font-extrabold">
                 Looking for a Reliable Bulk Apparel Manufacturing Partner?

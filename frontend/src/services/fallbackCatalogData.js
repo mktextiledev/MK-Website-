@@ -75,6 +75,42 @@ export const FALLBACK_CATEGORIES = [
     image: { url: '/images/cat-customised-tshirts.jpg', publicId: '' },
     isActive: true,
   },
+  {
+    _id: 'cat-towel-cleaner',
+    name: 'Towel / Cleaner',
+    slug: 'towel-cleaner',
+    description:
+      'Bulk hotel and hospital bath towels, hand towels, face towels and colour-coded cleaning cloths woven for absorbency and industrial laundering.',
+    image: { url: '/images/showroom-collection.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-duvet',
+    name: 'Duvet',
+    slug: 'duvet',
+    description:
+      'Wholesale hotel and hospital duvets, comforters and quilted bedding inserts with hypoallergenic fills and repeat-launder durable shells.',
+    image: { url: '/images/about-threads.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-chef-cloth',
+    name: 'Chef Cloth',
+    slug: 'chef-cloth',
+    description:
+      'Professional chef coats, houndstooth trousers and kitchen uniforms manufactured from heavy-duty twill for hotels, catering teams and hospitals.',
+    image: { url: '/images/factory-floor.jpg', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-apron',
+    name: 'Apron',
+    slug: 'apron',
+    description:
+      'Hospitality and industrial work aprons in canvas, drill and water-resistant fabrics with adjustable straps and custom branding options.',
+    image: { url: '/images/embroidery-detail.jpg', publicId: '' },
+    isActive: true,
+  },
 ];
 
 const categoryBySlug = Object.fromEntries(FALLBACK_CATEGORIES.map((c) => [c.slug, c]));
@@ -634,5 +670,69 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Minimum Bulk Order', value: '100+ Pieces' },
     ],
     'Complete customisation of fabric blend, GSM, collar style, embroidery/printing and packaging.'
+  ),
+  makeProduct(
+    'p-33',
+    'towel-cleaner',
+    'Hotel Bath Towel Set',
+    'hotel-bath-towel-set',
+    'Bulk 500 GSM combed cotton bath, hand and face towel sets woven for hotels, hospitals and commercial laundries.',
+    'Double-stitched hemmed towels with high absorbency, lint-free weave and shade-stable vat dyeing engineered for industrial wash cycles.',
+    ['/images/showroom-collection.jpg', '/images/about-threads.jpg'],
+    ['Bath (76x152 cm)', 'Hand (40x70 cm)', 'Face (34x34 cm)'],
+    ['White', 'Bleach-Proof White', 'Sky Blue', 'Magenta / Maroon'],
+    [
+      { label: 'Fabric', value: '100% Combed Cotton Zero-Twist Terry' },
+      { label: 'Minimum Bulk Order', value: '100 Pieces' },
+    ],
+    'Woven hotel name labels, colour-coded edge piping per department and matching cleaning cloth sets.'
+  ),
+  makeProduct(
+    'p-34',
+    'duvet',
+    'Hotel Duvet Set',
+    'hotel-duvet-set',
+    'Wholesale quilted duvets and comforters with hypoallergenic microfibre fills and commercial-laundry durable shells.',
+    'Box-stitched construction prevents fill migration, while the brushed microfibre shell keeps hospital and hotel bedding soft and breathable.',
+    ['/images/about-threads.jpg', '/images/showroom-collection.jpg'],
+    ['Single (140x200 cm)', 'Double (200x200 cm)', 'Queen (220x240 cm)'],
+    ['White', 'Ivory'],
+    [
+      { label: 'Fill', value: 'Hypoallergenic Siliconised Microfibre 300 – 600 GSM' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Custom tog/warmth ratings, embroidered hotel monograms and launder-proof care labels.'
+  ),
+  makeProduct(
+    'p-35',
+    'chef-cloth',
+    'Chef Cloth Uniform Set',
+    'chef-cloth-uniform-set',
+    'Classic double-breasted chef coat with houndstooth trousers, kitchen uniform cloth sets for hotels and hospital kitchens.',
+    'Heavy-duty poly-cotton twill chef cloth uniforms with press-stud front plackets and reinforced seams that survive daily hot washes.',
+    ['/images/factory-floor.jpg', '/images/showroom-collection.jpg'],
+    ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['White', 'White & Black Trim', 'Sky Blue', 'Custom Brand Palette'],
+    [
+      { label: 'Fabric', value: '220 GSM Poly-Cotton Poplin / Drill Twill' },
+      { label: 'Minimum Bulk Order', value: '50 Sets' },
+    ],
+    'Embroidered hotel crest, name tags, department colour piping and stain-release finish.'
+  ),
+  makeProduct(
+    'p-36',
+    'apron',
+    'Industrial Work Apron',
+    'industrial-work-apron',
+    'Hardwearing canvas and drill work aprons with adjustable neck straps for hotels, hospitals, kitchens and workshop staff.',
+    'Multi-pocket hospitality aprons stitched from durable drill and water-resistant fabrics, built to protect staff through long shifts.',
+    ['/images/embroidery-detail.jpg', '/images/factory-floor.jpg'],
+    ['Regular', 'Large'],
+    ['Black', 'Navy Blue', 'Denim Blue', 'White', 'Custom Brand Palette'],
+    [
+      { label: 'Fabric', value: 'Heavy Canvas, Drill or Water-Resistant Poly-Cotton' },
+      { label: 'Minimum Bulk Order', value: '100 Pieces' },
+    ],
+    'Logo embroidery or heat-transfer branding, custom pocket layouts and department colour coding.'
   ),
 ];

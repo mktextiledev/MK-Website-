@@ -66,7 +66,7 @@ export function ManufacturingPage() {
       />
 
       {/* Hero */}
-      <section className="bg-brand-navy py-10 sm:py-20 text-white">
+      <section className="bg-gradient-to-r from-brand-magenta to-brand-magenta-dark py-10 sm:py-20 text-white">
         <div className="container max-w-4xl">
           <div
             className="animate-hero-up inline-flex items-center gap-2.5 sm:gap-3 mb-2.5 sm:mb-3"

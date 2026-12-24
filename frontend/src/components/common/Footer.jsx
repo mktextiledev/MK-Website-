@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer className="bg-white">
       {/* Signature Dark Navy Get in Touch Band */}
-      <div className="bg-brand-navy text-white">
+      <div className="bg-brand-magenta text-white">
         <div className="container py-8 sm:py-10">
           <Reveal
             variant="fade-up"

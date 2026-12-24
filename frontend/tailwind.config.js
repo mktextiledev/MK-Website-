@@ -24,6 +24,8 @@ export default {
           navy: '#101F3C',
           'navy-light': '#1B3159',
           surface: '#F7F7F9',
+          whatsapp: '#25D366',
+          'whatsapp-dark': '#1DA851',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

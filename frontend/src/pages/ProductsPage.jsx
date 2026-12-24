@@ -138,7 +138,7 @@ export function ProductsPage() {
 
   const seoDescription = selectedCategory
     ? selectedCategory.description ||
-      `Explore wholesale ${selectedCategory.name.toLowerCase()} manufactured by MK Textiles in Nagpur. Bulk orders and custom logo branding available.`
+    `Explore wholesale ${selectedCategory.name.toLowerCase()} manufactured by MK Textiles in Nagpur. Bulk orders and custom logo branding available.`
     : 'Browse MK Textiles wholesale apparel products including polo t-shirts, round neck t-shirts, cricket jerseys, school uniforms and tracksuits manufactured in Nagpur.';
 
   const canonicalPath = selectedCategory
@@ -155,27 +155,27 @@ export function ProductsPage() {
       />
 
       {/* Catalog Header */}
-      <section className="bg-brand-navy py-8 sm:py-16 text-white">
+      <section className="bg-white border-b border-slate-200 py-8 sm:py-12">
         <div className="container">
           <div
             className="animate-hero-up inline-flex items-center gap-2.5 sm:gap-3 mb-2 sm:mb-2.5"
             style={{ animationDelay: '30ms' }}
           >
-            <span className="h-[2px] w-6 sm:w-8 bg-brand-orange rounded-full" />
-            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-brand-orange">
+            <span className="h-[2px] w-6 sm:w-8 bg-brand-magenta rounded-full" />
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-brand-magenta">
               Wholesale Product Catalog
             </span>
           </div>
           <h1
             key={`cat-title-${activeCategorySlug || 'all'}`}
-            className="animate-hero-up text-2xl min-[390px]:text-[1.7rem] sm:text-4xl font-extrabold text-white"
+            className="animate-hero-up text-2xl min-[390px]:text-[1.7rem] sm:text-4xl font-extrabold text-brand-navy"
             style={{ animationDelay: '90ms' }}
           >
             {selectedCategory ? selectedCategory.name : 'All Apparel Products'}
           </h1>
           <p
             key={`cat-desc-${activeCategorySlug || 'all'}`}
-            className="animate-hero-up mt-2 sm:mt-3 max-w-2xl text-[13.5px] sm:text-base text-slate-300 leading-relaxed"
+            className="animate-hero-up mt-2 sm:mt-3 max-w-2xl text-[13.5px] sm:text-base text-slate-500 leading-relaxed"
             style={{ animationDelay: '160ms' }}
           >
             {selectedCategory?.description ||

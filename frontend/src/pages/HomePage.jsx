@@ -1,6 +1,6 @@
 import React from 'react';
 import { SEO } from '@/components/common/SEO';
-import { HeroSection } from '@/components/home/HeroSection';
+import { ColossalSection } from '@/components/home/ColossalSection';
 import { BusinessHighlights } from '@/components/home/BusinessHighlights';
 import { CategoryShowcase } from '@/components/home/CategoryShowcase';
 import { WhyChooseUs } from '@/components/home/WhyChooseUs';
@@ -16,7 +16,7 @@ export function HomePage() {
         description="MK Textiles manufactures and supplies wholesale polo t-shirts, round neck t-shirts, cricket jerseys, school uniforms and tracksuits in Nagpur, Maharashtra for schools, teams, businesses and institutions."
         canonicalPath="/"
       />
-      <HeroSection />
+      <ColossalSection />
       <BusinessHighlights />
       <CategoryShowcase />
       <WhyChooseUs />

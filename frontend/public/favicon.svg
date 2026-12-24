@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FFFFFF" />
-  <polygon points="8,48 25,16 34,33 24,48" fill="#B80D50" />
-  <polygon points="24,48 34,33 40,48" fill="#F36B21" />
-  <polygon points="34,33 50,16 50,48 40,48" fill="#E55533" />
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0B0D" />
+  <!-- M in logo magenta -->
+  <path
+    d="M8 46V18h6l5 12 5-12h6v28h-6V31l-5 10-5-10v15H8Z"
+    fill="#D82262"
+  />
+  <!-- K in logo red -->
+  <path
+    d="M36 18h6v10l8-10h7L47 32l10 14h-7l-8-11v11h-6V18Z"
+    fill="#F70000"
+  />
 </svg>
