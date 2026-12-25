@@ -461,7 +461,7 @@ const RAW_PRODUCTS = [
       'Warm brushed-inner winter and sports tracksuit built for school students across primary to senior secondary grades.',
     description:
       'Provides dependable morning warmth, abrasion-resistant knees and easy-wash care for daily winter school assemblies and outdoor sports periods.',
-    images: ['/images/prod-tracksuit-mannequin.jpg', '/images/cat-track-suit.jpg'],
+    images: ['/images/prod-school-tracksuit.jpg'],
     sizes: ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
     colours: ['Navy Blue', 'Black', 'Bottle Green', 'Maroon & Navy'],
     specifications: [
