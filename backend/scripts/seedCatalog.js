@@ -118,6 +118,14 @@ const INITIAL_CATEGORIES = [
     image: { url: '/images/Four Children in Colourful Sports Uniforms.png', publicId: '' },
     isActive: true,
   },
+  {
+    name: 'Marathon T-Shirts',
+    slug: 'marathon-t-shirts',
+    description:
+      'Lightweight moisture-wicking Dry-Fit running and marathon t-shirts with fade-proof full sublimation printing for marathons, fun runs and fitness events.',
+    image: { url: '/images/marathon1.png', publicId: '' },
+    isActive: true,
+  },
 ];
 
 const RAW_PRODUCTS = [
@@ -889,6 +897,46 @@ const RAW_PRODUCTS = [
     ],
     customisationDetails:
       'Bespoke contrast panels, computerised school crest badges and custom institutional labels.',
+  },
+
+  // 15. Marathon T-Shirts (2)
+  {
+    categorySlug: 'marathon-t-shirts',
+    name: 'Custom Marathon Dry-Fit T-Shirt',
+    shortDescription:
+      'Ultra-lightweight 150 GSM breathable Dry-Fit running tee with vivid fade-proof sublimation graphics for marathons and endurance runs.',
+    description:
+      'Engineered at MK Textiles Nagpur for 5K, 10K, half-marathon and full-marathon events. Rapid sweat dispersion keeps runners cool over long distances while vibrant all-over prints stay crisp wash after wash.',
+    images: ['/images/marathon1.png', '/images/marathon2.png'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    colours: ['White / Blue / Teal', 'Navy / Orange', 'Royal Blue', 'Custom Race Palette'],
+    specifications: [
+      { label: 'Fabric', value: '100% Dry-Fit Micro-Mesh Polyester' },
+      { label: 'GSM', value: '140 – 160 GSM' },
+      { label: 'Print Type', value: 'Full-Garment Digital Sublimation' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    customisationDetails:
+      'Custom race name, edition year, distance markings (5K/10K/21K/42.2K), route graphics, sponsor logos and size-sorted bulk packing.',
+  },
+  {
+    categorySlug: 'marathon-t-shirts',
+    name: 'City Marathon Running T-Shirt',
+    shortDescription:
+      'High-performance quick-dry athletic round-neck running t-shirt with dynamic side-panel artwork and front/back event branding.',
+    description:
+      'Built for city marathons, corporate running clubs, awareness walks and charity runs. Soft chafe-free stitching and feather-light moisture-wicking fabric deliver all-day comfort from start line to finish.',
+    images: ['/images/marathon2.png', '/images/marathon1.png'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    colours: ['Navy / Orange / Amber', 'White / Blue / Teal', 'Black & Orange', 'Custom Race Palette'],
+    specifications: [
+      { label: 'Fabric', value: '150 GSM Quick-Dry Performance Interlock / Mesh' },
+      { label: 'Seams', value: 'Soft Chafe-Free Athletic Stitching' },
+      { label: 'Branding', value: 'Front & Back Sublimation / Reflective Prints' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    customisationDetails:
+      'Custom runner slogans, event crest, sponsor back prints, runner category tags (Official Runner / Pacer / Volunteer) and individual size polybags.',
   },
 ];
 

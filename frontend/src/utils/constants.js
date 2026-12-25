@@ -52,6 +52,7 @@ export const NAV_CATEGORIES_MENU = {
           items: [
             { label: 'Team Jerseys', slug: 'cricket-jerseys', image: '/images/prod-cricket-mannequin.jpg' },
             { label: 'Training Wear', slug: 'sportswear', image: '/images/cat-sportswear.jpg' },
+            { label: 'Marathon T-Shirts', slug: 'marathon-t-shirts', image: '/images/marathon1.png' },
             { label: 'School Sports', slug: 'school-sports', image: '/images/Four Children in Colourful Sports Uniforms.png' },
             { label: 'Event T-Shirts', slug: 'event-t-shirts', image: '/images/event tshirt.png' },
           ],

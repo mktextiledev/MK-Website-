@@ -230,7 +230,9 @@ export function ProductDetailPage() {
                   activeImage.url?.includes('jersey 1.png') ||
                   activeImage.url?.includes('jersey 2 edited.png') ||
                   activeImage.url?.includes('event tshirt.png') ||
-                  activeImage.url?.includes('event tshirt 2.png');
+                  activeImage.url?.includes('event tshirt 2.png') ||
+                  activeImage.url?.includes('marathon1.png') ||
+                  activeImage.url?.includes('marathon2.png');
                 const isSchoolSportsImg = activeImage.url?.includes(
                   'Four Children in Colourful Sports Uniforms'
                 );

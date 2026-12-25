@@ -189,14 +189,36 @@ export function Header() {
                                 {col.heading}
                               </p>
                               <ul className="space-y-0.5">
-                                {col.items.map((item) =>
-                                  item.slug ? (
+                                {col.items.map((item) => {
+                                  if (!item.slug) {
+                                    return (
+                                      <li key={item.label}>
+                                        <span className="block py-1.5 text-[13px] text-slate-400 cursor-default select-none">
+                                          {item.label}
+                                        </span>
+                                      </li>
+                                    );
+                                  }
+
+                                  const isPathMatch =
+                                    location.pathname === `/products/category/${item.slug}`;
+                                  const firstMatch = group.columns
+                                    .flatMap((c) => c.items)
+                                    .find((i) => i.slug === item.slug);
+                                  const isItemActive =
+                                    isPathMatch &&
+                                    (location.state?.menuItem
+                                      ? location.state.menuItem === item.label
+                                      : firstMatch?.label === item.label);
+
+                                  return (
                                     <li key={item.label}>
                                       <Link
                                         to={`/products/category/${item.slug}`}
+                                        state={{ menuItem: item.label }}
                                         className={cn(
                                           'block py-1.5 text-[13px] font-medium transition-colors',
-                                          location.pathname === `/products/category/${item.slug}`
+                                          isItemActive
                                             ? 'text-brand-magenta font-bold'
                                             : 'text-slate-700 hover:text-brand-magenta'
                                         )}
@@ -204,14 +226,8 @@ export function Header() {
                                         {item.label}
                                       </Link>
                                     </li>
-                                  ) : (
-                                    <li key={item.label}>
-                                      <span className="block py-1.5 text-[13px] text-slate-400 cursor-default select-none">
-                                        {item.label}
-                                      </span>
-                                    </li>
-                                  )
-                                )}
+                                  );
+                                })}
                               </ul>
                             </div>
                           ))}

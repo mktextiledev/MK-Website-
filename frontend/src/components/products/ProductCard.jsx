@@ -14,7 +14,9 @@ export function ProductCard({ product, index = 0 }) {
     primaryImage.includes('jersey 1.png') ||
     primaryImage.includes('jersey 2 edited.png') ||
     primaryImage.includes('event tshirt.png') ||
-    primaryImage.includes('event tshirt 2.png');
+    primaryImage.includes('event tshirt 2.png') ||
+    primaryImage.includes('marathon1.png') ||
+    primaryImage.includes('marathon2.png');
   const isSchoolSportsImg =
     product.slug === 'school-sports-uniform' ||
     primaryImage.includes('Four Children in Colourful Sports Uniforms');
