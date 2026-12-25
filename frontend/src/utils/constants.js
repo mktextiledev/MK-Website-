@@ -70,6 +70,11 @@ export const NAV_CATEGORIES_MENU = {
       children: [], // kept for mobile accordion fallback
     },
     {
+      label: 'Caps',
+      to: '/products/category/caps',
+      children: [],
+    },
+    {
       label: 'Customized',
       to: '/products/category/customised-t-shirts',
       children: [],
