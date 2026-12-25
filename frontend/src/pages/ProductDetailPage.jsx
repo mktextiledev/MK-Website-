@@ -224,14 +224,40 @@ export function ProductDetailPage() {
           <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 items-start">
             {/* Left: Multiple Product Images Gallery with Smooth Crossfade */}
             <div className="animate-hero-up lg:col-span-6 space-y-4" style={{ animationDelay: '40ms' }}>
-              <div className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-brand-surface shadow-soft">
-                <img
-                  key={`${activeImage.url}-${selectedImageIdx}`}
-                  src={activeImage.url}
-                  alt={`${product.name} - Image ${selectedImageIdx + 1}`}
-                  className="animate-image-crossfade aspect-square w-full object-cover transition-transform duration-700 ease-luxury group-hover:scale-[1.03]"
-                />
-              </div>
+              {(() => {
+                const isWarmFlatLay =
+                  activeImage.url?.includes('Gemini_Generated_Image_df9cb8b5bf47a26b') ||
+                  activeImage.url?.includes('jersey 1.png') ||
+                  activeImage.url?.includes('jersey 2 edited.png') ||
+                  activeImage.url?.includes('event tshirt.png') ||
+                  activeImage.url?.includes('event tshirt 2.png');
+                const isSchoolSportsImg = activeImage.url?.includes(
+                  'Four Children in Colourful Sports Uniforms'
+                );
+                const isContainImage = isWarmFlatLay || isSchoolSportsImg;
+                const containBgStyle = isWarmFlatLay
+                  ? { background: 'linear-gradient(135deg, #ece9e2 0%, #dcd7cb 55%, #cbc3b8 100%)' }
+                  : isSchoolSportsImg
+                    ? { backgroundColor: '#fefefe' }
+                    : undefined;
+
+                return (
+                  <div
+                    style={containBgStyle}
+                    className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-brand-surface shadow-soft"
+                  >
+                    <img
+                      key={`${activeImage.url}-${selectedImageIdx}`}
+                      src={activeImage.url}
+                      alt={`${product.name} - Image ${selectedImageIdx + 1}`}
+                      className={cn(
+                        'animate-image-crossfade aspect-square w-full transition-transform duration-700 ease-luxury group-hover:scale-[1.03]',
+                        isContainImage ? 'object-contain object-center' : 'object-cover'
+                      )}
+                    />
+                  </div>
+                );
+              })()}
 
               {images.length > 1 && (
                 <div className="grid grid-cols-4 sm:grid-cols-5 gap-3">

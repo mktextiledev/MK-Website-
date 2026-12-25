@@ -52,7 +52,8 @@ export const NAV_CATEGORIES_MENU = {
           items: [
             { label: 'Team Jerseys', slug: 'cricket-jerseys', image: '/images/prod-cricket-mannequin.jpg' },
             { label: 'Training Wear', slug: 'sportswear', image: '/images/cat-sportswear.jpg' },
-            { label: 'School Sports', slug: 'school-uniforms', image: '/images/cat-school-uniform.jpg' },
+            { label: 'School Sports', slug: 'school-sports', image: '/images/Four Children in Colourful Sports Uniforms.png' },
+            { label: 'Event T-Shirts', slug: 'event-t-shirts', image: '/images/event tshirt.png' },
           ],
         },
         {
@@ -73,7 +74,7 @@ export const NAV_CATEGORIES_MENU = {
       children: [],
     },
     {
-      label: 'Hotel / Hospitals',
+      label: 'Hospitals / Hospitality',
       to: '/products',
       children: [
         { label: 'Towel / Cleaner', slug: 'towel-cleaner' },

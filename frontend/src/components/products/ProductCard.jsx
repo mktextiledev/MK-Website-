@@ -8,6 +8,22 @@ export function ProductCard({ product, index = 0 }) {
   const primaryImage = product.images?.[0]?.url || '/images/cat-polo.jpg';
   const categoryName = product.category?.name || 'Apparel';
   const staggerDelay = Math.min(index, 11) * 45;
+  const isWarmFlatLay =
+    product.slug === 'custom-school-uniform' ||
+    primaryImage.includes('Gemini_Generated_Image_df9cb8b5bf47a26b') ||
+    primaryImage.includes('jersey 1.png') ||
+    primaryImage.includes('jersey 2 edited.png') ||
+    primaryImage.includes('event tshirt.png') ||
+    primaryImage.includes('event tshirt 2.png');
+  const isSchoolSportsImg =
+    product.slug === 'school-sports-uniform' ||
+    primaryImage.includes('Four Children in Colourful Sports Uniforms');
+  const isContainImage = isWarmFlatLay || isSchoolSportsImg;
+  const containBgStyle = isWarmFlatLay
+    ? { background: 'linear-gradient(135deg, #ece9e2 0%, #dcd7cb 55%, #cbc3b8 100%)' }
+    : isSchoolSportsImg
+      ? { backgroundColor: '#fefefe' }
+      : undefined;
 
   return (
     <article
@@ -17,13 +33,18 @@ export function ProductCard({ product, index = 0 }) {
       {/* Large Product Photograph with Restrained Hover Zoom */}
       <Link
         to={`/products/${product.slug}`}
+        style={containBgStyle}
         className="relative aspect-[4/4.3] w-full overflow-hidden bg-brand-surface"
       >
         <img
           src={primaryImage}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-luxury group-hover:scale-[1.04]"
+          className={
+            isContainImage
+              ? 'h-full w-full object-contain object-center transition-transform duration-500 ease-luxury group-hover:scale-[1.04]'
+              : 'h-full w-full object-cover object-top transition-transform duration-500 ease-luxury group-hover:scale-[1.04]'
+          }
         />
         {/* Category Label with Brand Orange Highlight Dot */}
         <div className="absolute left-3 top-3">

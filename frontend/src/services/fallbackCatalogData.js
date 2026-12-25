@@ -111,6 +111,24 @@ export const FALLBACK_CATEGORIES = [
     image: { url: '/images/embroidery-detail.jpg', publicId: '' },
     isActive: true,
   },
+  {
+    _id: 'cat-event-t-shirts',
+    name: 'Event T-Shirts',
+    slug: 'event-t-shirts',
+    description:
+      'Custom-printed and embroidered event polo and crew-neck t-shirts for festivals, cultural programmes, marathons, college fests and corporate gatherings.',
+    image: { url: '/images/event tshirt.png', publicId: '' },
+    isActive: true,
+  },
+  {
+    _id: 'cat-school-sports',
+    name: 'School Sports',
+    slug: 'school-sports',
+    description:
+      'Vibrant house-colour PT polo t-shirts, shorts, track lowers and custom school sports uniforms designed for physical education and sports days.',
+    image: { url: '/images/Four Children in Colourful Sports Uniforms.png', publicId: '' },
+    isActive: true,
+  },
 ];
 
 const categoryBySlug = Object.fromEntries(FALLBACK_CATEGORIES.map((c) => [c.slug, c]));
@@ -314,7 +332,7 @@ export const FALLBACK_PRODUCTS = [
     'premium-sports-jersey',
     'Dual-texture breathable jacquard mesh sports jersey featuring ventilated side zones for peak summer performance.',
     'Combines smooth micro-interlock front panels with laser-breathable mesh underarms to accelerate airflow during intense match play.',
-    ['/images/cat-cricket-jersey.jpg', '/images/cat-sportswear.jpg'],
+    ['/images/jersey 2 edited.png', '/images/jersey 1.png'],
     ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy Blue', 'Royal Blue', 'Black & Orange', 'Magenta & Navy'],
     [
@@ -330,7 +348,7 @@ export const FALLBACK_PRODUCTS = [
     'sublimation-cricket-jersey',
     'Edge-to-edge fade-proof digital sublimation cricket jersey locking vivid geometric team graphics into the yarn.',
     'Zero-peel, zero-crack sublimation technology ensures graphics remain vibrant and breathable without adding weight to the fabric.',
-    ['/images/prod-cricket-mannequin.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['/images/jersey 1.png', '/images/jersey 2 edited.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Custom Full-Sublimation Artwork', 'Navy & Orange', 'Magenta & White'],
     [
@@ -381,7 +399,7 @@ export const FALLBACK_PRODUCTS = [
     'school-sports-uniform',
     'Vibrant house-colour PT polo t-shirt and matching athletic track pant/shorts for school sports days.',
     'Available in all four standard house colours (Red, Blue, Green, Yellow) as well as custom institutional palettes.',
-    ['/images/cat-sportswear.jpg', '/images/cat-school-uniform.jpg'],
+    ['/images/Four Children in Colourful Sports Uniforms.png', '/images/cat-sportswear.jpg'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
     ['House Red', 'House Royal Blue', 'House Bottle Green', 'House Gold'],
     [
@@ -397,7 +415,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-school-uniform',
     'End-to-end institutional uniform manufacturing programme tailored to your school trust’s exact fabric shade and pattern specs.',
     'We partner directly with schools, colleges and uniform distributors for annual bulk supply with guaranteed shade continuity.',
-    ['/images/cat-school-uniform.jpg', '/images/embroidery-detail.jpg'],
+    ['/images/Gemini_Generated_Image_df9cb8b5bf47a26b.png', '/images/embroidery-detail.jpg'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Custom School Palette', 'Navy Blue', 'Sky Blue', 'Magenta / Maroon'],
     [
@@ -498,7 +516,7 @@ export const FALLBACK_PRODUCTS = [
     'sports-shorts',
     'Breathable 4-way stretch athletic training shorts with deep zippered pockets and secure drawstring waistband.',
     'Built for sports academies, school PT kits and institutional teams with quick-dry fabric and reinforced stitching.',
-    ['/images/cat-sportswear.jpg', '/images/prod-tracksuit-mannequin.jpg'],
+    ['/images/prod-sports-shorts.jpg'],
     ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Navy Blue', 'Black', 'Royal Blue', 'Charcoal Grey'],
     [
@@ -514,7 +532,7 @@ export const FALLBACK_PRODUCTS = [
     'athletic-jersey',
     'Versatile multi-sport performance jersey suitable for football, kabaddi, volleyball, athletics and inter-college tournaments.',
     'Engineered for high tear strength and unrestricted movement with fade-proof sublimated colour panels.',
-    ['/images/prod-cricket-mannequin.jpg', '/images/cat-sportswear.jpg'],
+    ['/images/jersey 1.png', '/images/jersey 2 edited.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Navy & Orange', 'Magenta & Navy', 'Royal Blue & White'],
     [
@@ -734,5 +752,59 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Minimum Bulk Order', value: '100 Pieces' },
     ],
     'Logo embroidery or heat-transfer branding, custom pocket layouts and department colour coding.'
+  ),
+
+  // Event T-Shirts (1)
+  makeProduct(
+    'p-37',
+    'event-t-shirts',
+    'Custom Event & Festival Polo T-Shirt',
+    'custom-event-festival-polo-t-shirt',
+    'Custom-designed 220 GSM polo t-shirts tailored for festivals, cultural celebrations, corporate events, marathons and college fests.',
+    'Manufactured in coordinated colour-block panels with vivid artwork printing and crisp embroidery. Smooth bio-washed combed cotton or poly-cotton fabric keeps attendees and organising teams comfortable through full-day events.',
+    ['/images/event tshirt.png', '/images/event tshirt 2.png'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+    ['Saffron / Cream', 'Maroon / Cream', 'Navy Blue', 'Orange', 'Custom Event Palette'],
+    [
+      { label: 'Fabric', value: '220 GSM Bio-Washed Combed Cotton / PC Pique' },
+      { label: 'Branding Options', value: 'DTF, HD Screen Print, Sublimation & Embroidery' },
+      { label: 'Collar & Cuffs', value: 'Contrast Ribbed Tipping Collar & Cuffs' },
+      { label: 'Minimum Bulk Order', value: '50 Pieces' },
+    ],
+    'Custom theme artwork, event logo & year embroidery, cultural/festival motifs, sponsor back prints and size-sorted bulk packaging.'
+  ),
+
+  // School Sports (2)
+  makeProduct(
+    'p-38',
+    'school-sports',
+    'School House Sports Uniform',
+    'school-house-sports-uniform',
+    'Vibrant house-colour PT polo t-shirt and matching athletic track pant/shorts for school sports days.',
+    'Available in all four standard house colours (Red, Blue, Green, Yellow) as well as custom institutional palettes.',
+    ['/images/Four Children in Colourful Sports Uniforms.png', '/images/cat-sportswear.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
+    ['House Red', 'House Royal Blue', 'House Bottle Green', 'House Gold'],
+    [
+      { label: 'Top Fabric', value: '210 GSM Poly-Cotton Pique or Dry-Fit Mesh' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'School crest chest embroidery, printed school name on back and contrast collars.'
+  ),
+  makeProduct(
+    'p-39',
+    'school-sports',
+    'Custom School Sports Uniform',
+    'custom-school-sports-uniform',
+    'Tailor-made school sports and house-day uniform sets crafted to your institution’s exact colour palette and crest specs.',
+    'We partner directly with schools, academies and uniform distributors for annual bulk supply with guaranteed shade continuity.',
+    ['/images/Gemini_Generated_Image_df9cb8b5bf47a26b.png', '/images/embroidery-detail.jpg'],
+    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
+    ['Custom School Palette', 'Navy Blue', 'Sky Blue', 'Yellow & Navy'],
+    [
+      { label: 'Program Scope', value: 'House Sports Kits, PT Tees & Skirts/Shorts' },
+      { label: 'Minimum Bulk Order', value: '100 Sets' },
+    ],
+    'Bespoke contrast panels, computerised school crest badges and institutional neck labels.'
   ),
 ];
