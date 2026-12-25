@@ -233,15 +233,24 @@ export function ProductDetailPage() {
                   activeImage.url?.includes('event tshirt 2.png') ||
                   activeImage.url?.includes('marathon1.png') ||
                   activeImage.url?.includes('marathon2.png');
-                const isSchoolSportsImg = activeImage.url?.includes(
-                  'Four Children in Colourful Sports Uniforms'
-                );
-                const isContainImage = isWarmFlatLay || isSchoolSportsImg;
+                const isLightGreyFlatLay =
+                  /\/images\/(polo[1-4]|sports polo [1-3]|premium tshirt|printed tshirt|mutiple printed tshirt|team cricket jersey|team track suit|custom track suit|team sportswear|office tshirt|staff uniform|custom staff uniform|custom logo tshirt|custom logo tshirt 2|towels and cleaner|duvet|apron)\.png$/i.test(
+                    activeImage.url || ''
+                  );
+                const isSchoolSportsImg =
+                  activeImage.url?.includes('Four Children in Colourful Sports Uniforms') ||
+                  activeImage.url?.includes('sublimation jersey.png') ||
+                  activeImage.url?.includes('printed promotional tshirt.png') ||
+                  activeImage.url?.includes('Chef coat.png') ||
+                  activeImage.url?.includes('holi event.png');
+                const isContainImage = isWarmFlatLay || isLightGreyFlatLay || isSchoolSportsImg;
                 const containBgStyle = isWarmFlatLay
                   ? { background: 'linear-gradient(135deg, #ece9e2 0%, #dcd7cb 55%, #cbc3b8 100%)' }
-                  : isSchoolSportsImg
-                    ? { backgroundColor: '#fefefe' }
-                    : undefined;
+                  : isLightGreyFlatLay
+                    ? { background: 'linear-gradient(180deg, #f3f3f4 0%, #e9e9e9 100%)' }
+                    : isSchoolSportsImg
+                      ? { backgroundColor: '#fefefe' }
+                      : undefined;
 
                 return (
                   <div

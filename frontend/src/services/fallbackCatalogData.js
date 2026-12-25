@@ -76,66 +76,21 @@ export const FALLBACK_CATEGORIES = [
     isActive: true,
   },
   {
-    _id: 'cat-towel-cleaner',
-    name: 'Towel / Cleaner',
-    slug: 'towel-cleaner',
+    _id: 'cat-hotels-hospitalities',
+    name: 'Hotels & Hospitalities',
+    slug: 'hotels-hospitalities',
     description:
-      'Bulk hotel and hospital bath towels, hand towels, face towels and colour-coded cleaning cloths woven for absorbency and industrial laundering.',
-    image: { url: '/images/showroom-collection.jpg', publicId: '' },
+      'Bulk hotel and hospital towels, cleaning cloths, quilted duvets, professional chef coats and heavy-duty work aprons engineered for industrial laundering.',
+    image: { url: '/images/towels and cleaner.png', publicId: '' },
     isActive: true,
   },
   {
-    _id: 'cat-duvet',
-    name: 'Duvet',
-    slug: 'duvet',
+    _id: 'cat-event-marathon-t-shirts',
+    name: 'Event / Marathon T-Shirts',
+    slug: 'event-marathon-t-shirts',
     description:
-      'Wholesale hotel and hospital duvets, comforters and quilted bedding inserts with hypoallergenic fills and repeat-launder durable shells.',
-    image: { url: '/images/about-threads.jpg', publicId: '' },
-    isActive: true,
-  },
-  {
-    _id: 'cat-chef-cloth',
-    name: 'Chef Cloth',
-    slug: 'chef-cloth',
-    description:
-      'Professional chef coats, houndstooth trousers and kitchen uniforms manufactured from heavy-duty twill for hotels, catering teams and hospitals.',
-    image: { url: '/images/factory-floor.jpg', publicId: '' },
-    isActive: true,
-  },
-  {
-    _id: 'cat-apron',
-    name: 'Apron',
-    slug: 'apron',
-    description:
-      'Hospitality and industrial work aprons in canvas, drill and water-resistant fabrics with adjustable straps and custom branding options.',
-    image: { url: '/images/embroidery-detail.jpg', publicId: '' },
-    isActive: true,
-  },
-  {
-    _id: 'cat-event-t-shirts',
-    name: 'Event T-Shirts',
-    slug: 'event-t-shirts',
-    description:
-      'Custom-printed and embroidered event polo and crew-neck t-shirts for festivals, cultural programmes, marathons, college fests and corporate gatherings.',
+      'Custom-printed and sublimated event polo t-shirts and lightweight Dry-Fit running tees for festivals, cultural programmes, marathons, college fests and corporate gatherings.',
     image: { url: '/images/event tshirt.png', publicId: '' },
-    isActive: true,
-  },
-  {
-    _id: 'cat-school-sports',
-    name: 'School Sports',
-    slug: 'school-sports',
-    description:
-      'Vibrant house-colour PT polo t-shirts, shorts, track lowers and custom school sports uniforms designed for physical education and sports days.',
-    image: { url: '/images/Four Children in Colourful Sports Uniforms.png', publicId: '' },
-    isActive: true,
-  },
-  {
-    _id: 'cat-marathon-t-shirts',
-    name: 'Marathon T-Shirts',
-    slug: 'marathon-t-shirts',
-    description:
-      'Lightweight moisture-wicking Dry-Fit running and marathon t-shirts with fade-proof full sublimation printing for marathons, fun runs and fitness events.',
-    image: { url: '/images/marathon1.png', publicId: '' },
     isActive: true,
   },
   {
@@ -212,7 +167,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-logo-polo-t-shirt',
     'Tailor-made collared polo t-shirts in institutional brand shades with precision multi-needle logo embroidery.',
     'Designed specifically for organisations seeking coordinated brand colours, contrast tipping on collar and cuffs, and crisp embroidered emblems.',
-    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['/images/polo1.png', '/images/polo2.png', '/images/polo3.png', '/images/polo4.png'],
     ['S', 'M', 'L', 'XL', 'XXL'],
     ['Navy Blue', 'Magenta / Maroon', 'Orange', 'White', 'Custom Pantone Shade'],
     [
@@ -229,7 +184,7 @@ export const FALLBACK_PRODUCTS = [
     'sports-polo-t-shirt',
     'Lightweight moisture-wicking athletic polo t-shirt crafted for coaches, sports officials, academies and outdoor teams.',
     'Constructed with breathable micro-pique polyester knit that draws sweat away rapidly while maintaining a smart collared silhouette on the field.',
-    ['/images/cat-view-all.jpg', '/images/cat-sportswear.jpg'],
+    ['/images/sports polo 1.png', '/images/sports polo 2.png', '/images/sports polo 3.png'],
     ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy Blue', 'Royal Blue', 'White', 'Orange', 'Black'],
     [
@@ -264,7 +219,7 @@ export const FALLBACK_PRODUCTS = [
     'premium-cotton-t-shirt',
     '200 GSM heavy compact-spun silicone bio-washed cotton t-shirt offering superior opacity and luxury softness.',
     'Built for premium merchandise lines, corporate gifting and upscale retail basics with double-needle shoulder and bottom hem reinforcement.',
-    ['/images/prod-round-neck-stack.jpg', '/images/cat-round-neck.jpg'],
+    ['/images/premium tshirt.png'],
     ['S', 'M', 'L', 'XL', 'XXL'],
     ['Magenta / Maroon', 'Navy Blue', 'White', 'Black', 'Bottle Green'],
     [
@@ -281,7 +236,7 @@ export const FALLBACK_PRODUCTS = [
     'oversized-round-neck-t-shirt',
     '220 – 240 GSM heavyweight jersey drop-shoulder oversized crew neck for youth brands and college fests.',
     'Features a contemporary relaxed drop-shoulder silhouette, wide ribbed crew collar and structured heavyweight cotton drape.',
-    ['/images/cat-round-neck.jpg', '/images/about-threads.jpg'],
+    ['/images/oversized.png'],
     ['S', 'M', 'L', 'XL', 'XXL'],
     ['White', 'Black', 'Navy Blue', 'Magenta / Maroon', 'Heather Grey'],
     [
@@ -298,7 +253,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-printed-t-shirt',
     'Smooth-surface poly-cotton and combed cotton round neck t-shirt optimised for vibrant multi-colour bulk printing.',
     'Engineered to deliver sharp ink adhesion and wash-resistant print clarity for marathons, institutional drives and bulk promotions.',
-    ['/images/prod-round-neck-stack.jpg', '/images/cat-customised-tshirts.jpg'],
+    ['/images/printed tshirt.png', '/images/mutiple printed tshirt.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['White', 'Orange', 'Navy Blue', 'Royal Blue', 'Magenta / Maroon'],
     [
@@ -333,7 +288,7 @@ export const FALLBACK_PRODUCTS = [
     'team-cricket-uniform',
     'Coordinated match-day cricket jersey and athletic trouser kit engineered for tournament durability and breathability.',
     'Complete two-piece team cricket uniform set pairing a ventilated mesh upper jersey with 4-way stretch cricket lowers.',
-    ['/images/prod-cricket-mannequin.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['/images/team cricket jersey.png'],
     ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Navy & Orange', 'Royal Blue & Gold', 'White Test Kit'],
     [
@@ -366,7 +321,7 @@ export const FALLBACK_PRODUCTS = [
     'sublimation-cricket-jersey',
     'Edge-to-edge fade-proof digital sublimation cricket jersey locking vivid geometric team graphics into the yarn.',
     'Zero-peel, zero-crack sublimation technology ensures graphics remain vibrant and breathable without adding weight to the fabric.',
-    ['/images/jersey 1.png', '/images/jersey 2 edited.png'],
+    ['/images/sublimation jersey.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Custom Full-Sublimation Artwork', 'Navy & Orange', 'Magenta & White'],
     [
@@ -467,7 +422,7 @@ export const FALLBACK_PRODUCTS = [
     'school-tracksuit',
     'Warm brushed-inner winter and sports tracksuit built for school students across primary to senior secondary grades.',
     'Provides dependable morning warmth, abrasion-resistant knees and easy-wash care for daily winter school assemblies.',
-    ['/images/prod-school-tracksuit.jpg'],
+    ['/images/kids track suit.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
     ['Navy Blue', 'Black', 'Bottle Green', 'Maroon & Navy'],
     [
@@ -483,7 +438,7 @@ export const FALLBACK_PRODUCTS = [
     'team-training-tracksuit',
     'Lightweight breathable micro-stretch training tracksuit with mesh lining for pre-match warmups and travel kits.',
     'Ideal for cricket squads, football academies, university contingents and corporate tournament teams.',
-    ['/images/cat-track-suit.jpg', '/images/cat-sportswear.jpg'],
+    ['/images/team track suit.png'],
     ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy & Orange', 'Royal Blue', 'Black', 'Charcoal & Magenta'],
     [
@@ -499,7 +454,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-tracksuit',
     'Fully customisable institutional and corporate tracksuit tailored with bespoke colour blocking, piping and branding.',
     'Choose your exact jacket panel colours, collar height, cuff style and branding applications for a unified team identity.',
-    ['/images/prod-tracksuit-mannequin.jpg', '/images/embroidery-detail.jpg'],
+    ['/images/custom track suit.png'],
     ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Custom Brand Palette', 'Navy Blue', 'Magenta / Maroon', 'Orange & Navy'],
     [
@@ -517,7 +472,7 @@ export const FALLBACK_PRODUCTS = [
     'training-t-shirt',
     'Ultra-light 160 GSM Dry-Fit athletic training crew-neck t-shirt engineered for rapid sweat dispersion.',
     'Keeps athletes dry and comfortable during high-intensity drills, gym sessions, marathons and academy coaching camps.',
-    ['/images/cat-sportswear.jpg', '/images/cat-cricket-jersey.jpg'],
+    ['/images/cat-sportswear.jpg'],
     ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Royal Blue', 'Navy Blue', 'Orange', 'Black', 'White'],
     [
@@ -566,7 +521,7 @@ export const FALLBACK_PRODUCTS = [
     'team-sportswear',
     'Coordinated top-and-bottom team activewear kit unifying athletes across matches, warmups and medal ceremonies.',
     'Complete wholesale sports kit package tailored in matching team colours across youth and adult size runs.',
-    ['/images/cat-track-suit.jpg', '/images/cat-sportswear.jpg'],
+    ['/images/team sportswear.png'],
     ['Kids (24–34)', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy Blue & White', 'Royal Blue & Orange', 'Black & Magenta'],
     [
@@ -600,7 +555,7 @@ export const FALLBACK_PRODUCTS = [
     'office-t-shirt',
     'Smart-casual Friday and everyday office crew/polo t-shirt crafted from breathable bio-washed combed cotton.',
     'Offers all-day comfort with minimal creasing and subtle tonal or contrast brand embroidery.',
-    ['/images/cat-polo.jpg', '/images/cat-corporate-uniforms.jpg'],
+    ['/images/office tshirt.png'],
     ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     ['Navy Blue', 'White', 'Sky Blue', 'Heather Grey', 'Black'],
     [
@@ -616,7 +571,7 @@ export const FALLBACK_PRODUCTS = [
     'staff-uniform',
     'Heavy-duty workwear polo and crew uniform t-shirts built for factory floors, hospitality and field staff.',
     'Engineered with reinforced shoulder seams, fade-resistant dark shades and breathable knit for operational teams.',
-    ['/images/showroom-collection.jpg', '/images/cat-corporate-uniforms.jpg'],
+    ['/images/staff uniform.png'],
     ['S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy Blue', 'Black', 'Heather Grey', 'Bottle Green', 'Royal Blue'],
     [
@@ -632,7 +587,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-company-uniform',
     'Bespoke multi-department corporate apparel programme manufactured to match your official brand guidelines.',
     'From contrast placket linings and Pantone-matched collar tipping to multi-location embroidery for growing enterprises.',
-    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['/images/custom staff uniform.png'],
     ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Custom Brand Palette', 'Navy Blue', 'Magenta / Maroon', 'Orange', 'White'],
     [
@@ -650,7 +605,7 @@ export const FALLBACK_PRODUCTS = [
     'custom-logo-t-shirt',
     'Premium polo and crew-neck t-shirts customised with crisp computerised logo embroidery or high-definition chest branding.',
     'Ideal for businesses, startups, alumni meets and clubs looking for long-lasting embroidered or printed logo apparel.',
-    ['/images/cat-customised-tshirts.jpg', '/images/embroidery-detail.jpg'],
+    ['/images/custom logo tshirt.png', '/images/custom logo tshirt 2.png'],
     ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Navy Blue', 'White', 'Magenta / Maroon', 'Orange', 'Black'],
     [
@@ -666,7 +621,7 @@ export const FALLBACK_PRODUCTS = [
     'printed-promotional-t-shirt',
     'Cost-effective, durable bulk promotional t-shirts with vivid front-and-back branding for marketing campaigns.',
     'Manufactured at scale at our Nagpur unit to meet tight campaign deadlines without compromising stitch neatness.',
-    ['/images/prod-round-neck-stack.jpg', '/images/cat-customised-tshirts.jpg'],
+    ['/images/printed promotional tshirt.png'],
     ['S', 'M', 'L', 'XL', 'XXL'],
     ['White', 'Orange', 'Navy Blue', 'Magenta / Maroon', 'Royal Blue'],
     [
@@ -674,22 +629,6 @@ export const FALLBACK_PRODUCTS = [
       { label: 'Minimum Bulk Order', value: '100 Pieces' },
     ],
     'Bold campaign slogans, brand logos on front & back and size-sorted carton packing.'
-  ),
-  makeProduct(
-    'p-31',
-    'customised-t-shirts',
-    'Event T-Shirt',
-    'event-t-shirt',
-    'Vibrant coordinated group t-shirts for corporate offsites, college festivals, marathons, exhibitions and community events.',
-    'Breathable all-day fabrics available in rich solid hues so organisers, volunteers and participants stand out clearly.',
-    ['/images/cat-view-all.jpg', '/images/prod-round-neck-stack.jpg'],
-    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
-    ['Magenta / Maroon', 'Orange', 'Navy Blue', 'White', 'Sky Blue'],
-    [
-      { label: 'Fabric Options', value: '180 GSM Bio-Wash Cotton or 160 GSM Dry-Fit' },
-      { label: 'Minimum Bulk Order', value: '50 Pieces' },
-    ],
-    'Event theme artwork, sponsor logo grids, volunteer role tags and custom colour coding.'
   ),
   makeProduct(
     'p-32',
@@ -709,12 +648,12 @@ export const FALLBACK_PRODUCTS = [
   ),
   makeProduct(
     'p-33',
-    'towel-cleaner',
+    'hotels-hospitalities',
     'Hotel Bath Towel Set',
     'hotel-bath-towel-set',
     'Bulk 500 GSM combed cotton bath, hand and face towel sets woven for hotels, hospitals and commercial laundries.',
     'Double-stitched hemmed towels with high absorbency, lint-free weave and shade-stable vat dyeing engineered for industrial wash cycles.',
-    ['/images/showroom-collection.jpg', '/images/about-threads.jpg'],
+    ['/images/towels and cleaner.png'],
     ['Bath (76x152 cm)', 'Hand (40x70 cm)', 'Face (34x34 cm)'],
     ['White', 'Bleach-Proof White', 'Sky Blue', 'Magenta / Maroon'],
     [
@@ -725,12 +664,12 @@ export const FALLBACK_PRODUCTS = [
   ),
   makeProduct(
     'p-34',
-    'duvet',
+    'hotels-hospitalities',
     'Hotel Duvet Set',
     'hotel-duvet-set',
     'Wholesale quilted duvets and comforters with hypoallergenic microfibre fills and commercial-laundry durable shells.',
     'Box-stitched construction prevents fill migration, while the brushed microfibre shell keeps hospital and hotel bedding soft and breathable.',
-    ['/images/about-threads.jpg', '/images/showroom-collection.jpg'],
+    ['/images/duvet.png'],
     ['Single (140x200 cm)', 'Double (200x200 cm)', 'Queen (220x240 cm)'],
     ['White', 'Ivory'],
     [
@@ -741,12 +680,12 @@ export const FALLBACK_PRODUCTS = [
   ),
   makeProduct(
     'p-35',
-    'chef-cloth',
-    'Chef Cloth Uniform Set',
-    'chef-cloth-uniform-set',
-    'Classic double-breasted chef coat with houndstooth trousers, kitchen uniform cloth sets for hotels and hospital kitchens.',
-    'Heavy-duty poly-cotton twill chef cloth uniforms with press-stud front plackets and reinforced seams that survive daily hot washes.',
-    ['/images/factory-floor.jpg', '/images/showroom-collection.jpg'],
+    'hotels-hospitalities',
+    'Chef Coat Uniform Set',
+    'chef-coat-uniform-set',
+    'Classic double-breasted chef coat with houndstooth trousers, kitchen uniform sets for hotels and hospital kitchens.',
+    'Heavy-duty poly-cotton twill chef coat uniforms with press-stud front plackets and reinforced seams that survive daily hot washes.',
+    ['/images/Chef coat.png'],
     ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['White', 'White & Black Trim', 'Sky Blue', 'Custom Brand Palette'],
     [
@@ -757,12 +696,12 @@ export const FALLBACK_PRODUCTS = [
   ),
   makeProduct(
     'p-36',
-    'apron',
-    'Industrial Work Apron',
-    'industrial-work-apron',
+    'hotels-hospitalities',
+    'Aprons',
+    'aprons',
     'Hardwearing canvas and drill work aprons with adjustable neck straps for hotels, hospitals, kitchens and workshop staff.',
     'Multi-pocket hospitality aprons stitched from durable drill and water-resistant fabrics, built to protect staff through long shifts.',
-    ['/images/embroidery-detail.jpg', '/images/factory-floor.jpg'],
+    ['/images/apron.png'],
     ['Regular', 'Large'],
     ['Black', 'Navy Blue', 'Denim Blue', 'White', 'Custom Brand Palette'],
     [
@@ -772,15 +711,15 @@ export const FALLBACK_PRODUCTS = [
     'Logo embroidery or heat-transfer branding, custom pocket layouts and department colour coding.'
   ),
 
-  // Event T-Shirts (1)
+  // Event / Marathon T-Shirts (3)
   makeProduct(
     'p-37',
-    'event-t-shirts',
+    'event-marathon-t-shirts',
     'Custom Event & Festival Polo T-Shirt',
     'custom-event-festival-polo-t-shirt',
     'Custom-designed 220 GSM polo t-shirts tailored for festivals, cultural celebrations, corporate events, marathons and college fests.',
     'Manufactured in coordinated colour-block panels with vivid artwork printing and crisp embroidery. Smooth bio-washed combed cotton or poly-cotton fabric keeps attendees and organising teams comfortable through full-day events.',
-    ['/images/event tshirt.png', '/images/event tshirt 2.png'],
+    ['/images/event tshirt.png', '/images/event tshirt 2.png', '/images/holi event.png'],
     ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
     ['Saffron / Cream', 'Maroon / Cream', 'Navy Blue', 'Orange', 'Custom Event Palette'],
     [
@@ -791,45 +730,9 @@ export const FALLBACK_PRODUCTS = [
     ],
     'Custom theme artwork, event logo & year embroidery, cultural/festival motifs, sponsor back prints and size-sorted bulk packaging.'
   ),
-
-  // School Sports (2)
-  makeProduct(
-    'p-38',
-    'school-sports',
-    'School House Sports Uniform',
-    'school-house-sports-uniform',
-    'Vibrant house-colour PT polo t-shirt and matching athletic track pant/shorts for school sports days.',
-    'Available in all four standard house colours (Red, Blue, Green, Yellow) as well as custom institutional palettes.',
-    ['/images/Four Children in Colourful Sports Uniforms.png', '/images/cat-sportswear.jpg'],
-    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL'],
-    ['House Red', 'House Royal Blue', 'House Bottle Green', 'House Gold'],
-    [
-      { label: 'Top Fabric', value: '210 GSM Poly-Cotton Pique or Dry-Fit Mesh' },
-      { label: 'Minimum Bulk Order', value: '100 Sets' },
-    ],
-    'School crest chest embroidery, printed school name on back and contrast collars.'
-  ),
-  makeProduct(
-    'p-39',
-    'school-sports',
-    'Custom School Sports Uniform',
-    'custom-school-sports-uniform',
-    'Tailor-made school sports and house-day uniform sets crafted to your institution’s exact colour palette and crest specs.',
-    'We partner directly with schools, academies and uniform distributors for annual bulk supply with guaranteed shade continuity.',
-    ['/images/Gemini_Generated_Image_df9cb8b5bf47a26b.png', '/images/embroidery-detail.jpg'],
-    ['Kids (24–34)', 'XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    ['Custom School Palette', 'Navy Blue', 'Sky Blue', 'Yellow & Navy'],
-    [
-      { label: 'Program Scope', value: 'House Sports Kits, PT Tees & Skirts/Shorts' },
-      { label: 'Minimum Bulk Order', value: '100 Sets' },
-    ],
-    'Bespoke contrast panels, computerised school crest badges and institutional neck labels.'
-  ),
-
-  // Marathon T-Shirts (2)
   makeProduct(
     'p-40',
-    'marathon-t-shirts',
+    'event-marathon-t-shirts',
     'Custom Marathon Dry-Fit T-Shirt',
     'custom-marathon-dry-fit-t-shirt',
     'Ultra-lightweight 150 GSM breathable Dry-Fit running tee with vivid fade-proof sublimation graphics for marathons and endurance runs.',
@@ -847,7 +750,7 @@ export const FALLBACK_PRODUCTS = [
   ),
   makeProduct(
     'p-41',
-    'marathon-t-shirts',
+    'event-marathon-t-shirts',
     'City Marathon Running T-Shirt',
     'city-marathon-running-t-shirt',
     'High-performance quick-dry athletic round-neck running t-shirt with dynamic side-panel artwork and front/back event branding.',
