@@ -242,7 +242,9 @@ export function ProductDetailPage() {
                   activeImage.url?.includes('sublimation jersey.png') ||
                   activeImage.url?.includes('printed promotional tshirt.png') ||
                   activeImage.url?.includes('Chef coat.png') ||
-                  activeImage.url?.includes('holi event.png');
+                  activeImage.url?.includes('holi event.png') ||
+                  activeImage.url?.includes('caps 1.png') ||
+                  activeImage.url?.includes('caps 2.png');
                 const isContainImage = isWarmFlatLay || isLightGreyFlatLay || isSchoolSportsImg;
                 const containBgStyle = isWarmFlatLay
                   ? { background: 'linear-gradient(135deg, #ece9e2 0%, #dcd7cb 55%, #cbc3b8 100%)' }

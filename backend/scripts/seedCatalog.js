@@ -91,7 +91,7 @@ const INITIAL_CATEGORIES = [
     slug: 'caps',
     description:
       'Wholesale embroidered school caps, baseball caps, bucket hats, neck-flap sun caps, winter knit beanies and panelled sports caps customised with your crest or logo.',
-    image: { url: '/images/cap-striped-cricket.jpg', publicId: '' },
+    image: { url: '/images/caps 1.png', publicId: '' },
     isActive: true,
   },
 ];
@@ -846,114 +846,44 @@ const RAW_PRODUCTS = [
       'Custom runner slogans, event crest, sponsor back prints, runner category tags (Official Runner / Pacer / Volunteer) and individual size polybags.',
   },
 
-  // 16. Caps (6)
+  // 16. Caps (2)
   {
     categorySlug: 'caps',
-    name: 'Striped School & Club Cap',
+    name: 'Kids School Caps',
     shortDescription:
-      'Heritage multi-panel striped school and cricket club cap featuring a curved visor and custom embroidered crest badge.',
+      'Durable 6-panel plain cotton twill school and house-colour caps crafted in vibrant solid shades for kids and students.',
     description:
-      'Manufactured from durable cotton twill with crisp contrast stripe panels, structured crown stitching and reinforced inner sweatband for daily school, house and sports club wear.',
-    images: ['/images/cap-striped-cricket.jpg'],
-    sizes: ['Kids (52–54 cm)', 'Youth (54–56 cm)', 'Adult (57–59 cm)'],
-    colours: ['Maroon & Gold', 'Navy & White', 'Bottle Green & Gold', 'Custom School Palette'],
+      'Manufactured from breathable brushed cotton twill with stitched ventilation eyelets, soft inner sweatband and curved sun-shielding peak. Ideal for daily school wear, sports days, assemblies and house-colour uniforms.',
+    images: ['/images/caps 1.png'],
+    sizes: ['Kids (50–52 cm)', 'Junior (52–54 cm)', 'Youth (54–56 cm)'],
+    colours: ['Red', 'Royal Blue', 'Yellow', 'Green', 'Orange', 'Custom House Colours'],
     specifications: [
-      { label: 'Fabric', value: '100% Heavy Brushed Cotton Twill' },
-      { label: 'Branding', value: '3D / Woven Embroidered Crest Patch' },
+      { label: 'Fabric', value: '100% Breathable Brushed Cotton Twill' },
+      { label: 'Closure', value: 'Soft Velcro / Adjustable Rear Strap' },
+      { label: 'Panels', value: '6-Panel Structured Crown with Curved Brim' },
       { label: 'Minimum Bulk Order', value: '100 Pieces' },
     ],
     customisationDetails:
-      'Custom school/club crest embroidery, yarn-dyed house stripe colours and adjustable rear strap.',
+      'Available across all school house colours with optional school crest embroidery, printed name/house tags and size-graded bulk packaging.',
   },
   {
     categorySlug: 'caps',
-    name: 'Embroidered Baseball Cap',
+    name: 'Custom Embroidered Caps',
     shortDescription:
-      'Classic 6-panel structured cotton twill baseball cap with stitched ventilation eyelets and custom front logo embroidery.',
+      'Structured 6-panel cotton twill caps personalised with crisp multi-colour 3D or flat logo embroidery and contrast piping.',
     description:
-      'Versatile everyday promotional, corporate and institutional cap featuring pre-curved stitched brim, breathable eyelets and crisp colour-fast twill fabric.',
-    images: ['/images/cap-baseball.jpg'],
+      'Built for corporate branding, promotional campaigns, clubs, dealerships and institutional teams. Colour-fast heavy twill fabric and high-density computerised embroidery deliver sharp, long-lasting brand visibility.',
+    images: ['/images/caps 2.png'],
     sizes: ['Youth (54–56 cm)', 'Free Size (Adjustable)', 'Adult (57–60 cm)'],
-    colours: ['Teal Blue', 'Navy Blue', 'Black', 'White', 'Custom Brand Palette'],
+    colours: ['Navy Blue', 'Black', 'Maroon', 'Bottle Green', 'Red', 'White & Blue', 'Royal Blue'],
     specifications: [
-      { label: 'Fabric', value: '240 GSM Brushed Cotton / Poly-Cotton Twill' },
-      { label: 'Closure', value: 'Brass Buckle / Velcro Adjustable Strap' },
+      { label: 'Fabric', value: '240 GSM Heavy Brushed Cotton / PC Twill' },
+      { label: 'Branding', value: '3D Puff & Flat Multi-Head Logo Embroidery' },
+      { label: 'Closure', value: 'Metal Buckle / Velcro Adjustable Strap' },
       { label: 'Minimum Bulk Order', value: '100 Pieces' },
     ],
     customisationDetails:
-      'Front crest or logo embroidery, side/back text branding and custom contrast sandwich brim.',
-  },
-  {
-    categorySlug: 'caps',
-    name: 'Twill Bucket Hat',
-    shortDescription:
-      'All-round sun-protection cotton twill bucket hat with stitched wide brim and breathable side ventilation eyelets.',
-    description:
-      'Ideal for schools, outdoor sports days, campus camps, excursions and corporate outdoor events requiring full shade and reliable wash durability.',
-    images: ['/images/cap-bucket-hat.jpg'],
-    sizes: ['Kids (52–54 cm)', 'Youth (54–56 cm)', 'Adult (57–59 cm)'],
-    colours: ['Khaki / Tan', 'Navy Blue', 'Bottle Green', 'Black', 'White'],
-    specifications: [
-      { label: 'Fabric', value: 'Heavy-Duty Cotton Twill / Drill' },
-      { label: 'Brim Style', value: 'Multi-Row Stitched 360° Sun Brim' },
-      { label: 'Minimum Bulk Order', value: '100 Pieces' },
-    ],
-    customisationDetails:
-      'Custom embroidered school/brand emblem, reversible colour options and chin-cord toggle attachment.',
-  },
-  {
-    categorySlug: 'caps',
-    name: 'Legionnaire Neck-Flap Sun Cap',
-    shortDescription:
-      'Protective outdoor sun cap with extended rear neck flap designed for school assemblies, sports fields and field staff.',
-    description:
-      'Combines a 6-panel structured baseball crown and sun-blocking curved peak with a lightweight draped flap that shields neck and ears during prolonged sun exposure.',
-    images: ['/images/cap-neck-flap.jpg'],
-    sizes: ['Kids (52–54 cm)', 'Youth (54–56 cm)', 'Free Size (Adjustable)'],
-    colours: ['Olive Green', 'Navy Blue', 'Khaki', 'Royal Blue', 'Maroon'],
-    specifications: [
-      { label: 'Fabric', value: 'Breathable Lightweight Cotton Twill / Ripstop' },
-      { label: 'Protection', value: 'Extended Neck & Ear Sun Flap' },
-      { label: 'Minimum Bulk Order', value: '100 Pieces' },
-    ],
-    customisationDetails:
-      'Embroidered school badge or company logo on front panel and custom house-colour binding.',
-  },
-  {
-    categorySlug: 'caps',
-    name: 'Ribbed Knit Winter Beanie',
-    shortDescription:
-      'Warm double-layered ribbed knit cuff beanie with contrast stripes and embroidered front crest for winter uniforms.',
-    description:
-      'Soft, stretchable acrylic knit retains warmth and shape through daily winter school commutes, sports academies and corporate winter gifting.',
-    images: ['/images/cap-knit-beanie.jpg'],
-    sizes: ['Kids (Free Size)', 'Youth / Adult (Free Size)'],
-    colours: ['Mustard & Navy', 'Navy & White', 'Maroon & Gold', 'Black & Grey'],
-    specifications: [
-      { label: 'Fabric', value: 'Soft Anti-Pill Ribbed Acrylic Knit' },
-      { label: 'Style', value: 'Fold-Over Cuff with Contrast Stripes' },
-      { label: 'Minimum Bulk Order', value: '100 Pieces' },
-    ],
-    customisationDetails:
-      'Front embroidered crest badge, custom knitted stripe colour combinations and woven inner name label.',
-  },
-  {
-    categorySlug: 'caps',
-    name: 'Panelled Sports House Cap',
-    shortDescription:
-      'Vibrant two-tone alternating 6-panel school house and team sports cap with curved peak and embroidered crest.',
-    description:
-      'Crafted in bold colour-blocked cotton twill panels with matching eyelet vents and reinforced brim stitching for sports days, academies and inter-school teams.',
-    images: ['/images/cap-sports-panel.jpg'],
-    sizes: ['Kids (52–54 cm)', 'Youth (54–56 cm)', 'Adult (57–59 cm)'],
-    colours: ['Royal Blue & Gold', 'Navy & Red', 'Green & White', 'Maroon & Gold'],
-    specifications: [
-      { label: 'Fabric', value: 'Heavy Brushed Cotton / Wool-Blend Twill' },
-      { label: 'Panels', value: 'Alternating Two-Tone 6-Panel Crown' },
-      { label: 'Minimum Bulk Order', value: '100 Pieces' },
-    ],
-    customisationDetails:
-      'Custom school/team crest embroidery, house-colour panel combinations and contrast peak stitching.',
+      'Custom front logo embroidery, side/back text branding, contrast sandwich visor piping and Pantone-matched cap colours.',
   },
 ];
 

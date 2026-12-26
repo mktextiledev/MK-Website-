@@ -27,7 +27,9 @@ export function ProductCard({ product, index = 0 }) {
     primaryImage.includes('sublimation jersey.png') ||
     primaryImage.includes('printed promotional tshirt.png') ||
     primaryImage.includes('Chef coat.png') ||
-    primaryImage.includes('holi event.png');
+    primaryImage.includes('holi event.png') ||
+    primaryImage.includes('caps 1.png') ||
+    primaryImage.includes('caps 2.png');
   const isContainImage = isWarmFlatLay || isLightGreyFlatLay || isSchoolSportsImg;
   const containBgStyle = isWarmFlatLay
     ? { background: 'linear-gradient(135deg, #ece9e2 0%, #dcd7cb 55%, #cbc3b8 100%)' }
