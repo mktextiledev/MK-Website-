@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 const SLIDES = [
   { image: '/images/carousel-2.jpg', alt: 'MK Textiles wholesale garments' },
   { image: '/images/carousel-3.webp', alt: 'MK Textiles chef uniforms' },
-  { image: '/images/carousel-caps-collection.png', alt: 'MK Textiles caps collection', objectPosition: 'object-center' },
+  { image: '/images/caps 1.png', alt: 'MK Textiles kids school caps', objectPosition: 'object-[center_52%]' },
   { image: '/images/carousel-school.png', alt: 'MK Textiles school uniform collection', objectPosition: 'object-[center_32%]' },
 ];
 
